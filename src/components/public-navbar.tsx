@@ -21,9 +21,10 @@ interface HeaderProps {
 }
 
 const navItems = [
-  { name: "CV Builder", href: "/cv-builder" },
+  { name: "Inicio", href: "/" },
   { name: "Para universidades", href: "/universidades" },
-  { name: "Newsletter", href: "/newsletter" },
+  { name: "Radar", href: "/radar" },
+  { name: "Consultoria", href: "/consultoria" }
 ]
 
 const agentsItems = [
@@ -96,102 +97,102 @@ export default function PublicNavbar({ authenticated }: HeaderProps) {
           {/* Desktop navigation */}
           <div className="hidden items-center gap-1 lg:flex">
             {/* Herramientas Dropdown */}
-            <div className="group relative">
-              <button className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary/50 hover:text-foreground">
-                Herramientas
-                <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
-              </button>
+            {/*<div className="group relative">*/}
+            {/*  <button className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary/50 hover:text-foreground">*/}
+            {/*    Herramientas*/}
+            {/*    <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />*/}
+            {/*  </button>*/}
 
-              <div className="invisible absolute top-full left-0 z-50 mt-0 min-w-[20rem] rounded-lg border border-border bg-background opacity-0 shadow-lg transition-all duration-200 group-hover:visible group-hover:opacity-100">
-                <div className="space-y-4 p-3">
-                  <div>
-                    <div className="px-3 py-1.5 text-[10px] font-bold tracking-widest text-muted-foreground/60 uppercase">
-                      Agentes IA
-                    </div>
-                    <div className="mt-1 space-y-1">
-                      {agentsItems.map((tool, idx) => {
-                        const IconComponent =
-                          tool.icon === "BarChart3"
-                            ? BarChart3
-                            : tool.icon === "Globe"
-                              ? Globe
-                              : Map
-                        return (
-                          <Link
-                            key={idx}
-                            to={tool.href}
-                            className="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-secondary/50"
-                          >
-                            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
-                              <IconComponent className="h-4 w-4" />
-                            </div>
-                            <div className="flex-1">
-                              <div className="flex items-center gap-2">
-                                <span className="text-sm font-medium text-foreground">
-                                  {tool.name}
-                                </span>
-                                {tool.badge && (
-                                  <span className="rounded-full bg-accent/20 px-2 py-0.5 text-[9px] font-semibold text-accent">
-                                    {tool.badge}
-                                  </span>
-                                )}
-                              </div>
-                              <p className="mt-1 text-xs leading-snug text-muted-foreground">
-                                {tool.description}
-                              </p>
-                            </div>
-                          </Link>
-                        )
-                      })}
-                    </div>
-                  </div>
+            {/*  <div className="invisible absolute top-full left-0 z-50 mt-0 min-w-[20rem] rounded-lg border border-border bg-background opacity-0 shadow-lg transition-all duration-200 group-hover:visible group-hover:opacity-100">*/}
+            {/*    <div className="space-y-4 p-3">*/}
+            {/*      <div>*/}
+            {/*        <div className="px-3 py-1.5 text-[10px] font-bold tracking-widest text-muted-foreground/60 uppercase">*/}
+            {/*          Agentes IA*/}
+            {/*        </div>*/}
+            {/*        <div className="mt-1 space-y-1">*/}
+            {/*          {agentsItems.map((tool, idx) => {*/}
+            {/*            const IconComponent =*/}
+            {/*              tool.icon === "BarChart3"*/}
+            {/*                ? BarChart3*/}
+            {/*                : tool.icon === "Globe"*/}
+            {/*                  ? Globe*/}
+            {/*                  : Map*/}
+            {/*            return (*/}
+            {/*              <Link*/}
+            {/*                key={idx}*/}
+            {/*                to={tool.href}*/}
+            {/*                className="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-secondary/50"*/}
+            {/*              >*/}
+            {/*                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">*/}
+            {/*                  <IconComponent className="h-4 w-4" />*/}
+            {/*                </div>*/}
+            {/*                <div className="flex-1">*/}
+            {/*                  <div className="flex items-center gap-2">*/}
+            {/*                    <span className="text-sm font-medium text-foreground">*/}
+            {/*                      {tool.name}*/}
+            {/*                    </span>*/}
+            {/*                    {tool.badge && (*/}
+            {/*                      <span className="rounded-full bg-accent/20 px-2 py-0.5 text-[9px] font-semibold text-accent">*/}
+            {/*                        {tool.badge}*/}
+            {/*                      </span>*/}
+            {/*                    )}*/}
+            {/*                  </div>*/}
+            {/*                  <p className="mt-1 text-xs leading-snug text-muted-foreground">*/}
+            {/*                    {tool.description}*/}
+            {/*                  </p>*/}
+            {/*                </div>*/}
+            {/*              </Link>*/}
+            {/*            )*/}
+            {/*          })}*/}
+            {/*        </div>*/}
+            {/*      </div>*/}
 
-                  <div className="mx-2 h-px bg-border/40" />
+            {/*      <div className="mx-2 h-px bg-border/40" />*/}
 
-                  <div>
-                    <div className="px-3 py-1.5 text-[10px] font-bold tracking-widest text-muted-foreground/60 uppercase">
-                      Herramientas IA
-                    </div>
-                    <div className="mt-1 space-y-1">
-                      {toolsItems.map((tool, idx) => {
-                        const IconComponent =
-                          tool.icon === "FileText"
-                            ? FileText
-                            : tool.icon === "Mic2"
-                              ? Mic2
-                              : Radar
-                        return (
-                          <Link
-                            key={idx}
-                            to={tool.href}
-                            className="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-secondary/50"
-                          >
-                            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
-                              <IconComponent className="h-4 w-4" />
-                            </div>
-                            <div className="flex-1">
-                              <div className="flex items-center gap-2">
-                                <span className="text-sm font-medium text-foreground">
-                                  {tool.name}
-                                </span>
-                                {tool.badge && (
-                                  <span className="rounded-full bg-accent/20 px-2 py-0.5 text-[9px] font-semibold text-accent">
-                                    {tool.badge}
-                                  </span>
-                                )}
-                              </div>
-                              <p className="mt-1 text-xs leading-snug text-muted-foreground">
-                                {tool.description}
-                              </p>
-                            </div>
-                          </Link>
-                        )
-                      })}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            {/*      <div>*/}
+            {/*        <div className="px-3 py-1.5 text-[10px] font-bold tracking-widest text-muted-foreground/60 uppercase">*/}
+            {/*          Herramientas IA*/}
+            {/*        </div>*/}
+            {/*        <div className="mt-1 space-y-1">*/}
+            {/*          {toolsItems.map((tool, idx) => {*/}
+            {/*            const IconComponent =*/}
+            {/*              tool.icon === "FileText"*/}
+            {/*                ? FileText*/}
+            {/*                : tool.icon === "Mic2"*/}
+            {/*                  ? Mic2*/}
+            {/*                  : Radar*/}
+            {/*            return (*/}
+            {/*              <Link*/}
+            {/*                key={idx}*/}
+            {/*                to={tool.href}*/}
+            {/*                className="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-secondary/50"*/}
+            {/*              >*/}
+            {/*                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">*/}
+            {/*                  <IconComponent className="h-4 w-4" />*/}
+            {/*                </div>*/}
+            {/*                <div className="flex-1">*/}
+            {/*                  <div className="flex items-center gap-2">*/}
+            {/*                    <span className="text-sm font-medium text-foreground">*/}
+            {/*                      {tool.name}*/}
+            {/*                    </span>*/}
+            {/*                    {tool.badge && (*/}
+            {/*                      <span className="rounded-full bg-accent/20 px-2 py-0.5 text-[9px] font-semibold text-accent">*/}
+            {/*                        {tool.badge}*/}
+            {/*                      </span>*/}
+            {/*                    )}*/}
+            {/*                  </div>*/}
+            {/*                  <p className="mt-1 text-xs leading-snug text-muted-foreground">*/}
+            {/*                    {tool.description}*/}
+            {/*                  </p>*/}
+            {/*                </div>*/}
+            {/*              </Link>*/}
+            {/*            )*/}
+            {/*          })}*/}
+            {/*        </div>*/}
+            {/*      </div>*/}
+            {/*    </div>*/}
+            {/*  </div>*/}
+            {/*</div>*/}
 
             {navItems.map((item) => {
               const active = pathname === item.href
@@ -227,7 +228,7 @@ export default function PublicNavbar({ authenticated }: HeaderProps) {
               </Link>
             ) : (
               <>
-                <Link to="/login">
+                <Link to="/radar">
                   <Button className="cursor-pointer" variant="ghost" size="sm">
                     Iniciar sesión
                   </Button>
@@ -235,7 +236,7 @@ export default function PublicNavbar({ authenticated }: HeaderProps) {
 
                 <div className="relative">
                   <div className="group">
-                    <Link to="/onboarding/talents">
+                    <Link to="/radar">
                       <Button
                         variant="default"
                         size="lg"
@@ -399,7 +400,7 @@ export default function PublicNavbar({ authenticated }: HeaderProps) {
               </Link>
             ) : (
               <>
-                <Link to="/login">
+                <Link to="/radar">
                   <Button
                     variant="ghost"
                     className="dark:text-secondary-dark dark:hover:bg-secondary-dark/10 w-full text-muted-foreground hover:bg-primary/10"
@@ -409,7 +410,7 @@ export default function PublicNavbar({ authenticated }: HeaderProps) {
                 </Link>
 
                 <div>
-                  <Link to="/onboarding/talents" className="w-full">
+                  <Link to="/radar" className="w-full">
                     <Button variant="default" size="lg" className="w-full">
                       Empezar
                     </Button>

@@ -39,7 +39,7 @@ export function HeroSection() {
 
           <div className="py-10">
             <p className="text-center text-lg text-muted-foreground sm:text-xl">
-              Levely reúne
+              Levely reúne {" "}
               <span className="text-[#1b292d] dark:text-gray-200">
                 agentes de IA
               </span>{" "}
@@ -67,10 +67,10 @@ export function HeroSection() {
               className="cursor-pointer rounded-2xl"
             >
               <Link
-                to="/onboarding/talents"
+                to="/radar"
                 className={"flex items-center gap-2"}
               >
-                Veamos el radar
+                Iniciar Radar
                 <ArrowRight className="ml-1 h-5 w-5" />
               </Link>
             </Button>
