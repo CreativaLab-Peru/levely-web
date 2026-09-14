@@ -6,7 +6,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE: ghcr.io/edwardmelendezm/levely-web
+  IMAGE: ghcr.io/creativalab-peru/levely-web
 
 jobs:
   build-and-deploy:
