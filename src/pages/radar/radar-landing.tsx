@@ -1,5 +1,6 @@
 import ConvertKitForm from "@/components/convert-kit-form.tsx"
 import { Seo } from "@/components/seo.tsx"
+import radarImg from "@/assets/radar.png"
 
 const uid = "bfc8a3a54f"
 
@@ -336,6 +337,25 @@ export function RadarLanding() {
             convocatoria.
           </p>
         </section>
+
+        <div
+          style={{
+            padding: "0 clamp(20px,5vw,56px) clamp(48px,6vw,72px)",
+            maxWidth: "1100px",
+            margin: "0 auto",
+          }}
+        >
+          <img
+            src={radarImg}
+            alt="Ejemplo del correo del Radar de Becas con oportunidades del día"
+            loading="lazy"
+            style={{
+              width: "100%",
+              height: "auto",
+              display: "block",
+            }}
+          />
+        </div>
 
         {/* TIPOS DE OPORTUNIDADES */}
         <section
