@@ -22,8 +22,8 @@ interface HeaderProps {
 
 const navItems = [
   { name: "Inicio", href: "/" },
-  // { name: "Para universidades", href: "/universidades" },
   { name: "Radar", href: "/radar" },
+  { name: "Radar para empresa", href: "/radar-empresas" },
   { name: "Consultoria", href: "/consultoria" },
 ]
 
