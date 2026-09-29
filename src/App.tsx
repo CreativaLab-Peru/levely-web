@@ -5,7 +5,7 @@ import HomePage from "@/pages/home/home-page"
 import ConsultoriaPage from "@/pages/consultoria/consultoria-page.tsx"
 import { RadarLanding } from "@/pages/radar/radar-landing.tsx"
 import PublicLayout from "@/components/layout/public-layout.tsx"
-import ParaUniversidades from "@/pages/universities/para-universidades.tsx"
+// import ParaUniversidades from "@/pages/universities/para-universidades.tsx"
 
 export function App() {
   return (
@@ -18,7 +18,7 @@ export function App() {
           <Route element={<PublicLayout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/radar" element={<RadarLanding />} />
-            <Route path="/universidades" element={<ParaUniversidades />} />
+            {/*<Route path="/universidades" element={<ParaUniversidades />} />*/}
             <Route path="/consultoria" element={<ConsultoriaPage />} />
           </Route>
         </Routes>
