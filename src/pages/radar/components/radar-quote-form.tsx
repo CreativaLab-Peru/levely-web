@@ -3,7 +3,7 @@ import { CalendarDays, MessageCircle } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { RadarArrow, RadarButton } from "./radar-button"
 
-const WHATSAPP_NUMBER = "51997029770" // ← cambia solo esto
+const WHATSAPP_NUMBER = "51914773770" // ← cambia solo esto
 
 export type RadarProfile = "profesional" | "organizacion"
 
