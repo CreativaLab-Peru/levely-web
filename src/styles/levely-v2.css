@@ -1,0 +1,592 @@
+/* =========================================================
+   Sistema de diseño Levely v2
+   Portado de docs/Prototipo Levely.html (export estático).
+   Los tokens son aditivos: no pisan el tema shadcn de index.css.
+   Las reglas base van scopeadas a .levely-v2 para que las
+   páginas antiguas sigan renderizando igual.
+   ========================================================= */
+
+@import "@fontsource-variable/eb-garamond/wght.css";
+@import "@fontsource-variable/eb-garamond/wght-italic.css";
+@import "@fontsource-variable/dm-sans/wght.css";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+
+@theme {
+  /* Paleta */
+  --color-offwhite: #f5f5f0;
+  --color-oscuro: #19282d;
+  --color-oscuro-2: #22363c;
+  --color-optimiza: #d2ff7d;
+  --color-conecta: #ff55f5;
+  --color-crece: #f05a50;
+  --color-azul: #5687ff;
+  --color-azul-texto: #2f5fd9;
+  --color-linea: #19282d26;
+  --color-linea-clara: #f5f5f026;
+
+  /* Tipografías */
+  --font-display: "EB Garamond Variable", Garamond, Georgia, serif;
+  --font-titular:
+    "Bricolage Grotesque Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-cuerpo:
+    "DM Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Escalas propias */
+  --text-hero: clamp(1.95rem, 0.9rem + 5.2vw, 3.9rem);
+  --text-hero--line-height: 0.98;
+  --text-titulo: clamp(2rem, 1.4rem + 2.8vw, 3.5rem);
+  --text-titulo--line-height: 1.04;
+
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-carpeta: 1.25rem;
+}
+
+/* ========================= BASE ========================= */
+
+@layer base {
+  .levely-v2 {
+    color-scheme: light;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-offwhite);
+    color: var(--color-oscuro);
+    font-family: var(--font-cuerpo);
+    text-rendering: optimizeLegibility;
+  }
+
+  .levely-v2 h1,
+  .levely-v2 h2,
+  .levely-v2 h3 {
+    font-family: var(--font-titular);
+    font-variation-settings:
+      "opsz" 96,
+      "wdth" 95;
+    font-feature-settings: "kern", "liga";
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .levely-v2 h4,
+  .levely-v2 h5,
+  .levely-v2 h6 {
+    font-family: var(--font-titular);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .levely-v2 em {
+    font-family: var(--font-display);
+    font-size: 1.1em;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.015em;
+    font-variation-settings: normal;
+  }
+
+  .levely-v2 summary {
+    display: list-item;
+  }
+}
+
+/* ====================== COMPONENTES ===================== */
+
+@layer components {
+  .contenedor {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .contenedor {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .contenedor {
+      padding-inline: 2rem;
+    }
+  }
+
+  .antetitulo {
+    font-family: var(--font-cuerpo);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .enlace {
+    color: var(--color-azul-texto);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .bg-oscuro .enlace {
+    color: var(--color-azul);
+  }
+
+  /* Titular del hero: cada línea sube desde su propio recorte */
+  .linea {
+    display: block;
+    overflow: hidden;
+    margin-bottom: -0.08em;
+    padding-bottom: 0.08em;
+  }
+
+  .linea > span {
+    display: inline-block;
+    animation: subir 0.9s var(--ease-suave) both;
+  }
+
+  .linea:nth-child(2) > span {
+    animation-delay: 0.1s;
+  }
+
+  .linea:nth-child(3) > span {
+    animation-delay: 0.2s;
+  }
+
+  /* Trazo a mano alzada debajo de una frase */
+  .subrayado {
+    position: relative;
+    z-index: 0;
+    white-space: nowrap;
+  }
+
+  .subrayado svg {
+    position: absolute;
+    bottom: 0.02em;
+    left: -2%;
+    z-index: -1;
+    width: 104%;
+    height: 0.38em;
+    overflow: visible;
+  }
+
+  .subrayado path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1px;
+    animation: trazar 0.9s 0.7s var(--ease-suave) forwards;
+  }
+
+  /* Resaltador sobre una palabra */
+  .marcador {
+    display: inline-block;
+    margin-inline: 0.02em;
+    padding: 0 0.16em 0.04em;
+    border: 2px solid var(--color-oscuro);
+    border-radius: 0.18em;
+    background: var(--marcador-bg, var(--color-optimiza));
+    box-shadow: 0.06em 0.07em 0 0 var(--color-oscuro);
+    color: var(--color-oscuro);
+    line-height: 1.05;
+    transform: rotate(-1.6deg);
+  }
+
+  .marcador-azul {
+    --marcador-bg: var(--color-azul);
+  }
+
+  .marcador-rosa {
+    --marcador-bg: var(--color-conecta);
+  }
+
+  .bg-oscuro .marcador {
+    border-color: var(--color-offwhite);
+    box-shadow: 0.06em 0.07em 0 0 var(--color-offwhite);
+  }
+
+  /* Etiqueta con pestaña de carpeta */
+  .tag {
+    --tab-h: 5px;
+    --b: 0px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: var(--tab-h);
+    padding: 0.28rem 0.7rem 0.3rem;
+    border-radius: 0 0.5rem 0.5rem 0.5rem;
+    background: var(--tag-bg);
+    font-family: var(--font-cuerpo);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .tag::before {
+    content: "";
+    position: absolute;
+    top: calc((var(--tab-h) + var(--b)) * -1);
+    left: calc(var(--b) * -1);
+    width: 46%;
+    min-width: 1.6rem;
+    height: calc(var(--tab-h) + var(--b) * 2);
+    border-radius: 0.4rem 0.55rem 0 0;
+    background: var(--tag-bg);
+    clip-path: polygon(0 0, 82% 0, 100% 100%, 0 100%);
+  }
+
+  .tag-md {
+    --tab-h: 6px;
+    padding: 0.45rem 0.95rem 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .tag-borde {
+    --b: 1.5px;
+    border: var(--b) solid var(--tag-borde);
+  }
+
+  .tag-borde::before {
+    height: calc(var(--tab-h) + var(--b) * 2);
+    border: var(--b) solid var(--tag-borde);
+    border-bottom: 0;
+    border-radius: 0.4rem 0.4rem 0 0;
+    clip-path: none;
+  }
+
+  .tag-boton {
+    min-height: 2.75rem;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-suave);
+  }
+
+  /* Tarjeta tipo carpeta de archivo */
+  .carpeta {
+    --tab: 1rem;
+    position: relative;
+    display: flex;
+    isolation: isolate;
+    padding-top: var(--tab);
+    perspective: 1100px;
+  }
+
+  .carpeta-trasera {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    margin-top: var(--tab);
+    border-radius: 0 var(--radius-carpeta) var(--radius-carpeta)
+      var(--radius-carpeta);
+    background: var(--carpeta-trasera);
+  }
+
+  .carpeta-hoja {
+    position: absolute;
+    inset: calc(var(--tab) + 0.6rem) 0.9rem 1rem;
+    z-index: -1;
+    overflow: hidden;
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.6rem;
+    background: #fdfdf9;
+    box-shadow: 0 1px #19282d14;
+    color: var(--color-oscuro);
+    font-size: 0.7rem;
+    transform: translateY(0);
+    transition: transform 0.45s var(--ease-suave);
+  }
+
+  .carpeta-frente {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin-top: 0.55rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-carpeta);
+    background: var(--carpeta-frente);
+    box-shadow: 0 1px #19282d10;
+    transform-origin: 50% 100%;
+    transition:
+      transform 0.45s var(--ease-suave),
+      box-shadow 0.45s var(--ease-suave);
+  }
+
+  @media (hover: hover) {
+    .carpeta:hover .carpeta-frente {
+      transform: rotateX(-7deg);
+      box-shadow: 0 18px 30px -18px #19282d66;
+    }
+
+    .carpeta:hover .carpeta-hoja {
+      transform: translateY(-0.85rem);
+    }
+  }
+
+  .carpeta:focus-within .carpeta-frente,
+  .carpeta:active .carpeta-frente {
+    transform: rotateX(-7deg);
+    box-shadow: 0 18px 30px -18px #19282d66;
+  }
+
+  .carpeta:focus-within .carpeta-hoja {
+    transform: translateY(-0.85rem);
+  }
+
+  /* Texto largo de páginas legales */
+  .prosa {
+    font-size: 1.075rem;
+    line-height: 1.7;
+  }
+
+  .prosa > * + * {
+    margin-top: 1em;
+  }
+
+  .prosa h2 {
+    margin-top: 2.2em;
+    font-size: 1.9rem;
+    line-height: 1.15;
+  }
+
+  .prosa h3 {
+    margin-top: 1.6em;
+    font-size: 1.4rem;
+  }
+
+  .prosa ul {
+    padding-left: 1.25rem;
+    list-style: outside;
+  }
+
+  .prosa ol {
+    padding-left: 1.25rem;
+    list-style: decimal;
+  }
+
+  .prosa strong {
+    font-weight: 700;
+  }
+
+  .prosa a {
+    color: var(--color-azul-texto);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ====================== ANIMACIONES ===================== */
+
+@layer utilities {
+  .cinta {
+    animation: marquee 32s linear infinite;
+  }
+
+  .marquee-logos {
+    animation: marquee 36s linear infinite;
+  }
+
+  .marquee-pausa:hover .marquee-logos {
+    animation-play-state: paused;
+  }
+
+  .flotar {
+    animation: flotar 6s ease-in-out infinite;
+  }
+
+  .flotar-lento {
+    animation: flotar-lento 7s ease-in-out infinite;
+  }
+
+  .mapa-arco {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1px;
+    animation: trazar 1.6s var(--ease-suave) forwards;
+  }
+
+  .mapa-flujo {
+    stroke-dasharray: 0.02 0.04;
+    opacity: 0;
+    animation:
+      fluir 2.2s linear 1.6s infinite both,
+      aparecer-flujo 0.6s 1.4s forwards;
+  }
+
+  .mapa-pulso {
+    transform-box: fill-box;
+    transform-origin: 50%;
+    animation: pulso 2.4s ease-out infinite;
+  }
+
+  /* Entrada corta de las tarjetas al cambiar los filtros. */
+  .entra {
+    animation: entra 0.35s var(--ease-suave);
+  }
+}
+
+/* Animaciones ligadas al scroll: solo Chromium las soporta.
+   Donde no, el contenido queda visible sin animación. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .levely-v2 .text-titulo {
+      animation: titulo-sube linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 70%;
+    }
+
+    .aparece {
+      animation: aparecer linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 6%) entry
+        calc(60% + var(--i, 0) * 6%);
+    }
+
+    .linea-pasos {
+      transform-origin: 0;
+      animation: linea-crece linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes trazar {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes flotar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes flotar-lento {
+  0%,
+  100% {
+    translate: 0;
+  }
+  50% {
+    translate: 0 -14px;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0.55;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes titulo-sube {
+  from {
+    opacity: 0.55;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes linea-crece {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fluir {
+  to {
+    stroke-dashoffset: -0.12px;
+  }
+}
+
+@keyframes aparecer-flujo {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes entra {
+  from {
+    opacity: 0.2;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulso {
+  from {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linea > span,
+  .flotar,
+  .flotar-lento,
+  .cinta,
+  .marquee-logos {
+    animation: none !important;
+  }
+
+  .subrayado path,
+  .mapa-arco {
+    stroke-dashoffset: 0;
+    animation: none !important;
+  }
+
+  .mapa-flujo {
+    opacity: 0;
+    animation: none !important;
+  }
+
+  .mapa-pulso {
+    opacity: 0.5;
+    animation: none !important;
+  }
+
+  .entra {
+    animation: none !important;
+  }
+
+  .carpeta .carpeta-frente,
+  .carpeta .carpeta-hoja {
+    transform: none !important;
+  }
+}

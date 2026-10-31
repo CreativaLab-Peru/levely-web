@@ -3,6 +3,10 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Sistema de diseño Levely v2 (prototipo nuevo). Debe ir después de
+   tailwindcss para que el orden de @layer quede correcto. */
+@import "./styles/levely-v2.css";
+
 /* =================== ARIAL FONT EMBED =================== */
 @font-face {
     font-family: 'Arial';
