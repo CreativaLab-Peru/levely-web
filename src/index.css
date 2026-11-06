@@ -7,6 +7,10 @@
    tailwindcss para que el orden de @layer quede correcto. */
 @import "./styles/levely-v2.css";
 
+/* Sistema de diseño CreativaLab (páginas de consultoría). Acotado a
+   `.creativalab`, así que no afecta al resto del sitio. */
+@import "./styles/creativalab.css";
+
 /* =================== ARIAL FONT EMBED =================== */
 @font-face {
     font-family: 'Arial';

@@ -37,6 +37,24 @@
 
 ---
 
+> **Estado al 6 de noviembre de 2026:** las fases 1, 2 y 3 están implementadas en el
+> repo — cáscara propia de CreativaLab, home del estudio en `/consultoria`, landing del
+> Pack en `/consultoria-startup` y prerender de ambas rutas. Lo que queda es la fase 0
+> (fotos, primer proyecto de portafolio, plazos, datos de contacto) y las fases 4 y 5.
+> Los campos pendientes están marcados con `TODO` en `src/pages/creativalab/`.
+>
+> **Tres decisiones posteriores, ya aplicadas:**
+> 1. **La home no menciona startups.** Sin banda de anuncio y sin banda de cruce al Pack:
+>    `/consultoria-startup` es una página para compartir directo con beneficiarios de
+>    ProInnóvate, no una oferta de la home. Queda sin enlaces entrantes a propósito.
+> 2. **Home condensada.** Solo lo clave: se fueron "qué te vamos a pedir", "qué define el
+>    precio", la cita grande del equipo y la sección entera de garantías (sus tres puntos
+>    viven ahora dentro del cierre). Los servicios muestran cuatro ejemplos, no el catálogo.
+> 3. **WhatsApp es el canal.** El formulario no envía nada a ningún servidor: arma el
+>    mensaje y abre WhatsApp. Por eso no hay endpoint, ni consentimiento de datos, ni
+>    página `/gracias` — la confirmación ocurre en el mismo bloque. Esto reemplaza lo que
+>    dice §14.
+
 ## 1. Cómo leí tus respuestas
 
 Para que lo corrijas en una línea si me equivoqué:
@@ -179,8 +197,8 @@ construye y opera software de verdad.
 - **Layout exclusivo de CreativaLab**, compartido por las dos rutas de consultoría. No se
   reusa `PublicLayout` ni `LayoutV2`.
 - **Header:** wordmark CreativaLab (es tipográfico, no hay que producir un logo) · El estudio
-  · Servicios · Portafolio · Metodología · Equipo · botón "Conversemos". En móvil, el menú
-  numerado 01–05 + "Pack Impulso Digital" que ya trae el prototipo.
+  · Servicios · Portafolio · Metodología · Equipo · botón de WhatsApp. En móvil, el menú
+  numerado 01–05 que ya trae el prototipo (sin el ítem del Pack).
 - **Footer propio B2B:** navegación, contacto directo (correo y WhatsApp), redes, política de
   privacidad, "© CreativaLab · Cusco, Perú". Un enlace discreto y rotulado a Levely como
   producto propio.
@@ -282,9 +300,9 @@ falta decidir.
 | Crema | `#f5f5f0` | Fondo alterno de sección |
 | Carbón | `#1d1d1b` | Bloques oscuros (hero de cierre, pack) |
 | Línea | `rgba(21,21,20,0.14)` / `0.32` | Hairlines y bordes de campo |
-| Azul | `#5687ff` | Único color de acción |
-| Naranja | `#f05a50` | Acento puntual |
-| Verde | `#d2ff7d` | Acento de dato |
+| Naranja | `#f05a50` | Botón primario, único CTA principal |
+| Verde | `#d2ff7d` | Botón secundario y acento de dato |
+| Azul | `#5687ff` | Forma y luz: resplandores, discos, el punto del logotipo, foco de campos. **No** se usa en botones |
 | Sans | Manrope | Cuerpo, UI, etiquetas |
 | Serif | Cormorant Garamond | Énfasis editorial en titulares |
 | Escala | `--fs-display` hasta 6.4 rem, `--fs-h2` hasta 4.1 rem | Jerarquía fuerte |
@@ -295,8 +313,9 @@ falta decidir.
 
 ### 7.2 Reglas de uso que conviene fijar por escrito
 
-- **Un solo color de acción:** azul. Naranja y verde solo como acento de dato o detalle, nunca
-  en botones.
+- **Un solo color de acción:** naranja para el CTA primario, verde para el secundario.
+  El azul queda como forma y luz, nunca como botón — es la regla que el propio
+  prototipo declara en su primer comentario de CSS.
 - **Serif con disciplina:** Cormorant Garamond aparece una vez por pantalla, en una palabra o
   frase del titular. Es la firma visual; usada de más se vuelve decoración.
 - **Fotografía en blanco y negro** (`grayscale(1) contrast(1.08)`) en todo el sitio, **color
@@ -338,11 +357,7 @@ Estructura propuesta. Respeta el orden del prototipo y agrega lo que falta (marc
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ BANDA DE ANUNCIO ✱ (condicional)                             │
-│   "¿Tu startup ganó financiamiento de ProInnóvate?" →        │
-│   /consultoria-startup                                       │
-├──────────────────────────────────────────────────────────────┤
-│ HEADER CreativaLab: wordmark · 5 ítems · [Conversemos]       │
+│ HEADER CreativaLab: wordmark · 5 ítems · [WhatsApp]          │
 ├──────────────────────────────────────────────────────────────┤
 │ HERO — "Estudio de diseño y tecnología · Cusco, Perú"        │
 │   Titular + bajada + 2 CTA + foto del equipo en B/N          │
@@ -356,7 +371,7 @@ Estructura propuesta. Respeta el orden del prototipo y agrega lo que falta (marc
 │ 01 / EL ESTUDIO — quiénes somos, desde dónde, con quién      │
 ├──────────────────────────────────────────────────────────────┤
 │ 02 / SERVICIOS — 5 servicios desplegables                    │
-│   ✱ cada uno con plazo típico y "qué te vamos a pedir"       │
+│   ✱ cada uno con su plazo típico                             │
 ├──────────────────────────────────────────────────────────────┤
 │ 03 / PORTAFOLIO — trabajo seleccionado (oculto si vacío)      │
 ├──────────────────────────────────────────────────────────────┤
@@ -364,18 +379,16 @@ Estructura propuesta. Respeta el orden del prototipo y agrega lo que falta (marc
 ├──────────────────────────────────────────────────────────────┤
 │ ✱ PRODUCTO PROPIO — Levely: el estudio también construye     │
 │   para sí mismo (una sola mención, con enlace)               │
-├──────────────────────────────────────────────────────────────┤
-│ BANDA PACK IMPULSO DIGITAL → /consultoria-startup            │
+
 ├──────────────────────────────────────────────────────────────┤
 │ 05 / EQUIPO — Dara, Edward, Andy + galería de proceso        │
 ├──────────────────────────────────────────────────────────────┤
-│ ✱ CÓMO TRABAJAMOS CONTIGO — propiedad, NDA, salida, soporte  │
-├──────────────────────────────────────────────────────────────┤
+
 │ 06 / CONTACTO — formulario + ✱ "qué pasa después" en 3 pasos │
 ├──────────────────────────────────────────────────────────────┤
 │ FOOTER CreativaLab + enlace rotulado a Levely                │
 └──────────────────────────────────────────────────────────────┘
-      + barra inferior fija en móvil ✱: WhatsApp · Conversemos
+      + barra inferior fija en móvil ✱: un solo botón de WhatsApp
 ```
 
 ### 8.1 Hero
@@ -385,8 +398,8 @@ Se mantiene el titular del prototipo. Lo que agrego:
 - **Cinta de 3–4 señales verificables** debajo de los CTA. Sin métricas inventadas: años de
   trabajo juntos, cantidad de proyectos entregados, ciudad, "construimos y operamos nuestro
   propio producto". Todas comprobables hoy.
-- **CTA primario "Conversemos"** repetido con el mismo texto en header, hero, cierre de
-  servicios y contacto. Secundario: "Explorar servicios".
+- **CTA primario: WhatsApp**, con el mismo botón naranja en header, hero, cierre y barra
+  móvil. Secundario: "Ver servicios".
 - La foto de hero en B/N es obligatoria antes de publicar. Sin ella, el hero se queda a una
   columna con el titular grande — se ve mejor que con un recuadro vacío.
 
@@ -516,7 +529,7 @@ Claves de esta página:
 |---|---|---|
 | **Servicio** (×5) | Fase 4 | Problema → síntomas → qué hacemos → qué incluye → qué pedimos → plazo → trabajo relacionado → CTA. Una pantalla y media. |
 | **Ficha de proyecto** | Cuando haya el primer proyecto | Resumen arriba, desafío, qué construimos, resultado, imágenes a color, CTA. URL propia y OG propio para reenviar. |
-| **Gracias** | Fase 2 | Confirmación + los 3 pasos + algo que leer mientras espera. Distinta de la `/gracias` del boletín de Levely. |
+| ~~Gracias~~ | — | Descartada: el formulario abre WhatsApp y confirma en el mismo bloque, con el enlace de respaldo si el navegador bloquea la pestaña. |
 | **Privacidad** | Fase 2 | El borrador del prototipo, revisado legalmente y con titular de datos completo (Ley N.º 29733). |
 | **404** | Fase 5 | Propia de CreativaLab, con enlaces a estudio y contacto. |
 
@@ -593,40 +606,40 @@ humana."* Sin cifras discutibles y sin sacar al lector de la página.
 
 ## 14. Conversión y captura de leads
 
-### 14.1 Caminos
+### 14.1 Un canal, no cuatro
 
-- **Primario:** "Conversemos" → formulario de contacto, con el mismo texto y color en todas
-  sus apariciones (header, hero, fin de servicios, cierre).
-- **En la landing de startups:** "Solicitar propuesta para mi proyecto" — un solo CTA.
-- **WhatsApp:** siempre accesible, como canal paralelo. No como CTA principal: una página cuyo
-  único llamado es "escríbenos al WhatsApp" baja el ticket percibido.
-- **Agenda:** si se mantiene Calendly (`calendly.com/joinlevely/30min`), debería migrar a una
-  cuenta con la marca CreativaLab. Un enlace de agenda con otro nombre, en la primera
+WhatsApp es el canal real del estudio, así que es el único CTA primario:
+
+- **Header, hero, cierre y barra móvil:** el mismo botón naranja a WhatsApp.
+- **El formulario también termina en WhatsApp.** Cuatro campos (nombre, organización,
+  qué te interesa, el proyecto en breve) que arman el mensaje y lo abren escrito. No
+  envía nada a un servidor: por eso no hay endpoint, ni correo obligatorio, ni casilla
+  de consentimiento — los datos van del teléfono de la persona a la conversación.
+- **Respaldo:** si el navegador bloquea la pestaña, el enlace queda a la vista.
+- **En la landing del Pack:** el mismo formulario, pidiendo el programa en lugar del
+  servicio.
+- **Agenda:** si se mantiene Calendly (`calendly.com/joinlevely/30min`), debería migrar a
+  una cuenta con la marca CreativaLab. Un enlace de agenda con otro nombre, en la primera
   interacción, delata que la marca es nueva.
 
-### 14.2 Entrega del lead, sin backend
+### 14.2 Lo que se gana y lo que se pierde
 
-El prototipo tiene el endpoint vacío y el proyecto no tiene servidor de aplicación. Orden
-recomendado:
+Se gana el camino más corto y el canal que la gente ya usa. Se pierde el registro propio:
+los leads viven solo en WhatsApp, sin tablero ni trazabilidad. Si el volumen crece y
+empiezan a perderse conversaciones, el paso siguiente es una función serverless que
+guarde una copia antes de abrir WhatsApp — no un CRM.
 
-1. **Para lanzar:** una función serverless mínima (o un servicio de formularios) que envíe el
-   lead por correo a la casilla del estudio y guarde una copia en una hoja o en Notion.
-   Más el enlace de WhatsApp prellenado, patrón que ya funciona en el formulario de Radar.
-2. **Cuando el volumen moleste:** aviso inmediato (correo o WhatsApp) + tablero simple de
-   seguimiento.
-3. **Solo si el pipeline lo justifica:** CRM.
-
-**Kit (ex ConvertKit) no es el destino de estos leads.** Es la herramienta del boletín B2C;
-mezclarlos contamina las métricas de los dos negocios.
+**Kit (ex ConvertKit) no es el destino de estos leads.** Es la herramienta del boletín
+B2C; mezclarlos contamina las métricas de los dos negocios.
 
 ### 14.3 Detalles que sí mueven la conversión
 
-- Barra inferior fija en móvil con WhatsApp y "Conversemos" (el parque local es Android de
+- Barra inferior fija en móvil con un solo botón de WhatsApp (el parque local es Android de
   gama media y el tráfico va a ser mayoritariamente móvil).
-- Confirmación en pantalla y por correo, con los pasos siguientes.
+- Confirmación en pantalla, con el enlace de respaldo a WhatsApp.
 - Promesa de respuesta en 24 h hábiles **con alguien responsable de cumplirla**.
-- Consentimiento de privacidad explícito, sin casilla preseleccionada (el prototipo ya lo
-  hace bien).
+- La política de privacidad dice lo que de verdad pasa: el sitio no guarda nada y los
+  mensajes se transmiten por WhatsApp.
 
 ---
 
@@ -939,13 +952,12 @@ mientras avanza.
 - [ ] Al menos un proyecto en el portafolio, o la sección oculta
 - [ ] Logos solo con autorización escrita, o banda oculta
 - [ ] Plazos típicos por servicio y por etapa publicados
-- [ ] "Qué determina el precio" visible en cada servicio
 - [ ] Diagnóstico gratuito con nombre, duración, entregable y límites explícitos
 - [ ] Un solo CTA primario por página, mismo texto y color en todas sus apariciones
-- [ ] Barra inferior fija en móvil con WhatsApp y "Conversemos"
-- [ ] Formulario entregando leads de verdad, con estados de carga y error
-- [ ] Confirmación en pantalla y por correo, con los pasos siguientes
-- [ ] Consentimiento de privacidad explícito y política revisada legalmente
+- [ ] Barra inferior fija en móvil con el botón de WhatsApp
+- [ ] Formulario armando el mensaje de WhatsApp, con validación y enlace de respaldo
+- [ ] Ningún rastro de startups ni del Pack en la home
+- [ ] Política de privacidad revisada legalmente
 - [ ] Vista previa correcta al compartir las dos rutas por WhatsApp y LinkedIn
 - [ ] OG propio en `/consultoria`, `/consultoria-startup` y fichas de proyecto
 - [ ] Sitemap actualizado y datos estructurados con dirección en Cusco

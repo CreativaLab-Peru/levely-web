@@ -65,6 +65,16 @@ export function SiteFooter() {
             © {new Date().getFullYear()} Levely. Hecho en Perú para
             Latinoamérica.
           </p>
+          <p>
+            Levely es un producto de{" "}
+            <Link
+              to="/consultoria"
+              className="underline underline-offset-4 hover:text-offwhite"
+            >
+              CreativaLab
+            </Link>
+            , estudio de diseño y tecnología.
+          </p>
         </div>
       </div>
     </footer>

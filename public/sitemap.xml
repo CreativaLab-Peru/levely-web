@@ -11,13 +11,18 @@
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://joinlevely.com/universidades</loc>
+        <loc>https://joinlevely.com/consultoria-startup</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://joinlevely.com/radar</loc>
         <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://joinlevely.com/radar-empresas</loc>
+        <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
 </urlset>

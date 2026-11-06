@@ -1,0 +1,2432 @@
+/* =========================================================
+   Sistema de diseño CreativaLab
+   Portado de docs/CreativaLab _ Estudio de diseño y tecnología.html
+   (prototipo estático, sin dependencias).
+
+   Todo va acotado a `.creativalab` para no pisar el tema shadcn de
+   index.css ni los tokens de levely-v2.css. Retícula editorial de 12
+   columnas, titulares en sans y acentos en serif; el azul se usa como
+   forma y luz, nunca como botón.
+   ========================================================= */
+
+@import "@fontsource-variable/manrope/wght.css";
+/* Solo el subconjunto latino: el resto no se usa y solo engorda el build. */
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-600.css";
+
+.creativalab {
+  /* Paleta */
+  --blue: #5687ff;
+  --cream: #f5f5f0;
+  --orange: #f05a50;
+  --green: #d2ff7d;
+  --ink: #151514;
+  --ink-2: #474744;
+  --ink-3: #6b6b66;
+  --line: rgba(21, 21, 20, 0.14);
+  --line-strong: rgba(21, 21, 20, 0.32);
+  --charcoal: #1d1d1b;
+  --paper: #fbfbf8;
+
+  /* Tipografías */
+  --sans:
+    "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Arial, sans-serif;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+  /* Escala */
+  --fs-display: clamp(2.45rem, 1.1rem + 5.4vw, 6.4rem);
+  --fs-h2: clamp(2rem, 1.2rem + 3.1vw, 4.1rem);
+  --fs-h3: clamp(1.3rem, 1.05rem + 0.9vw, 1.85rem);
+  --fs-lead: clamp(1.06rem, 0.98rem + 0.36vw, 1.28rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
+
+  /* Retícula y ritmo */
+  --max: 1360px;
+  --gutter-x: clamp(0px, 3.4vw - 6px, 40px);
+  --section-y: clamp(80px, 10vw, 168px);
+  --radius: 18px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  color-scheme: light;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* El ancla de las secciones no debe quedar debajo del header fijo. */
+html:has(.creativalab) {
+  /* De este alto dependen el panel del menú móvil y el scroll de las anclas. */
+  --cabecera-h: 72px;
+
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--cabecera-h) + 16px);
+}
+
+/* El tema del sitio viejo se guarda en localStorage: si quedó en oscuro, el
+   documento seguiría pintando negro detrás del estudio. Acá manda el crema. */
+html:has(.creativalab),
+html:has(.creativalab) body {
+  background: #f5f5f0;
+}
+
+/* ========================= BASE ========================= */
+
+.creativalab :where(img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.creativalab :where(a) {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.creativalab :where(h1, h2, h3, p, ul, ol, figure, blockquote) {
+  margin: 0;
+}
+
+.creativalab :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.creativalab :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+.creativalab ::selection {
+  background: var(--blue);
+  color: var(--ink);
+}
+
+.creativalab :focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.creativalab .cl-pie :focus-visible {
+  outline-color: var(--cream);
+}
+
+/* ====================== COMPONENTES ===================== */
+
+@layer components {
+  .creativalab .wrap {
+    width: 100%;
+    max-width: calc(var(--max) + 2 * var(--gutter-x));
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  @media (min-width: 600px) {
+    .creativalab .wrap {
+      padding-left: max(
+        calc(16px + var(--gutter-x)),
+        env(safe-area-inset-left, 0px)
+      );
+      padding-right: max(
+        calc(16px + var(--gutter-x)),
+        env(safe-area-inset-right, 0px)
+      );
+    }
+  }
+
+  /* ───── tipografía ───── */
+
+  .creativalab .sf {
+    font-family: var(--serif);
+    font-size: 1.08em;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+
+  .creativalab .h2 {
+    max-width: 18ch;
+    font-size: var(--fs-h2);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .creativalab .lead {
+    max-width: 46ch;
+    color: var(--ink);
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+  }
+
+  .creativalab .kicker {
+    display: block;
+    color: var(--ink-3);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .creativalab .ico {
+    display: inline-block;
+    flex: none;
+    vertical-align: middle;
+  }
+
+  .creativalab .eyebrow {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: clamp(20px, 2.4vw, 32px);
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .creativalab .eyebrow::after {
+    content: "";
+    flex: 0 1 72px;
+    align-self: center;
+    height: 1px;
+    margin-left: 6px;
+    background: var(--line-strong);
+  }
+
+  .creativalab .eyebrow__n {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .creativalab .eyebrow__sep {
+    color: var(--ink-3);
+  }
+
+  .creativalab .section {
+    position: relative;
+    padding-block: var(--section-y);
+  }
+
+  .creativalab .section-head {
+    margin-bottom: clamp(40px, 5vw, 80px);
+  }
+
+  .creativalab .section-head--row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  /* ───── botones ───── */
+
+  .creativalab .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.25s var(--ease),
+      background-color 0.2s,
+      box-shadow 0.25s var(--ease);
+  }
+
+  .creativalab .btn .ico {
+    transition: transform 0.25s var(--ease);
+  }
+
+  .creativalab .btn:hover .ico {
+    transform: translate(2px, -2px);
+  }
+
+  .creativalab .btn:active {
+    transform: translateY(1px);
+  }
+
+  .creativalab .btn--primary {
+    background: var(--orange);
+    color: var(--ink);
+  }
+
+  .creativalab .btn--primary:hover {
+    box-shadow: 0 10px 24px -12px rgba(21, 21, 20, 0.55);
+  }
+
+  .creativalab .btn--secondary {
+    background: var(--green);
+    color: var(--ink);
+  }
+
+  .creativalab .btn--secondary:hover {
+    box-shadow: 0 10px 24px -12px rgba(21, 21, 20, 0.45);
+  }
+
+  .creativalab .btn--ghost {
+    border-color: var(--line-strong);
+    background: transparent;
+  }
+
+  .creativalab .btn--ghost:hover {
+    border-color: var(--ink);
+  }
+
+  .creativalab .btn--sm {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 0.875rem;
+  }
+
+  .creativalab .btn--lg {
+    min-height: 56px;
+    padding: 14px 28px;
+    font-size: 1rem;
+  }
+
+  .creativalab .btn[disabled] {
+    cursor: progress;
+    opacity: 0.6;
+  }
+
+  .creativalab .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .creativalab .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  /* ───── saltar al contenido ───── */
+
+  .creativalab .skip {
+    position: absolute;
+    top: -60px;
+    left: 16px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .creativalab .skip:focus {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+  }
+
+  /* ───── anuncio + cabecera ───── */
+
+  .creativalab .cl-cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+    background: color-mix(in srgb, var(--cream) 86%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    transition: border-color 0.3s;
+  }
+
+  .creativalab .cl-cabecera.is-scrolled {
+    border-bottom-color: var(--line);
+  }
+
+  .creativalab .cl-cabecera__in {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: var(--cabecera-h, 72px);
+  }
+
+  .creativalab .brand {
+    display: inline-flex;
+    align-items: center;
+    margin-right: auto;
+    text-decoration: none;
+  }
+
+  .creativalab .wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    font-size: 1.32rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .creativalab .wordmark__lab {
+    position: relative;
+    margin-left: 1px;
+    font-family: var(--serif);
+    font-size: 1.16em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .creativalab .wordmark__lab::after {
+    content: "";
+    position: absolute;
+    top: 0.12em;
+    right: -9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+
+  .creativalab .wordmark--lg {
+    font-size: clamp(2.4rem, 1.4rem + 4vw, 4.6rem);
+  }
+
+  .creativalab .wordmark--lg .wordmark__lab::after {
+    top: 0.12em;
+    right: -0.26em;
+    width: 0.14em;
+    height: 0.14em;
+  }
+
+  .creativalab .nav__list {
+    display: flex;
+    gap: 4px;
+  }
+
+  .creativalab .nav__list a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+
+  .creativalab .nav__list a:hover,
+  .creativalab .nav__list a[aria-current="true"] {
+    background: rgba(21, 21, 20, 0.06);
+    color: var(--ink);
+  }
+
+  .creativalab .menu-btn {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: transparent;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .creativalab .menu-btn__bars {
+    display: grid;
+    gap: 5px;
+    width: 18px;
+  }
+
+  .creativalab .menu-btn__bars i {
+    display: block;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .creativalab .menu-btn[aria-expanded="true"] .menu-btn__bars i:first-child {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+
+  .creativalab .menu-btn[aria-expanded="true"] .menu-btn__bars i:last-child {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+
+  .creativalab .mobile-menu {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    z-index: 49;
+    height: calc(100svh - var(--cabecera-h, 72px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block: 24px calc(32px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    background: var(--cream);
+  }
+
+  .creativalab .mobile-menu__list {
+    margin-bottom: 28px;
+  }
+
+  .creativalab .mobile-menu__list a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+
+  .creativalab .mobile-menu__n {
+    min-width: 1.6em;
+    color: var(--ink-3);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+  }
+
+  @media (max-width: 1020px) {
+    .creativalab .nav,
+    .creativalab .nav__cta {
+      display: none;
+    }
+
+    .creativalab .menu-btn {
+      display: inline-flex;
+    }
+  }
+
+  /* 1021 y no 1020 a propósito: en el ancho exacto del corte el botón del menú
+     todavía se muestra, y ocultar el panel ahí lo dejaría sin efecto. */
+  @media (min-width: 1021px) {
+    .creativalab .mobile-menu {
+      display: none;
+    }
+  }
+
+  /* ───── imágenes ───── */
+
+  .creativalab .media {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    aspect-ratio: var(--r, 4/5);
+    background: var(--charcoal);
+  }
+
+  .creativalab .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Toda la fotografía del sitio va en blanco y negro; el color queda
+     reservado para las portadas del portafolio. */
+  .creativalab .media img.bw {
+    filter: grayscale(1) contrast(1.08);
+  }
+
+  /* ───── hero ───── */
+
+  .creativalab .hero {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(28px, 4vw, 56px) clamp(56px, 7vw, 112px);
+  }
+
+  .creativalab .hero__glow {
+    position: absolute;
+    top: -26%;
+    right: -18%;
+    z-index: -1;
+    width: min(900px, 110vw);
+    aspect-ratio: 1.25;
+    background: radial-gradient(
+      closest-side,
+      rgba(86, 135, 255, 0.55),
+      rgba(86, 135, 255, 0.18) 55%,
+      rgba(86, 135, 255, 0) 100%
+    );
+    filter: blur(30px);
+    pointer-events: none;
+  }
+
+  .creativalab .hero__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-bottom: clamp(28px, 4vw, 56px);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line-strong);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  .creativalab .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .creativalab .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 0 4px rgba(86, 135, 255, 0.22);
+  }
+
+  .creativalab .hero__place {
+    color: var(--ink-2);
+  }
+
+  .creativalab .hero__coords {
+    margin-left: 8px;
+    color: var(--ink-3);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .creativalab .hero__title {
+    max-width: 22ch;
+    font-size: var(--fs-display);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .creativalab .hero__title .sf {
+    font-size: 1.1em;
+    letter-spacing: -0.02em;
+  }
+
+  .creativalab .hero__grid {
+    display: grid;
+    gap: 32px;
+    margin-top: clamp(32px, 4.5vw, 64px);
+  }
+
+  .creativalab .hero__copy {
+    display: grid;
+    gap: 28px;
+    align-content: start;
+  }
+
+  .creativalab .hero__figure {
+    position: relative;
+  }
+
+  .creativalab .hero__media {
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 900px) {
+    .creativalab .hero__grid--con-foto {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+      align-items: end;
+    }
+
+    .creativalab .hero__grid--con-foto .hero__copy {
+      grid-column: 1 / span 4;
+      padding-bottom: 44px;
+    }
+
+    .creativalab .hero__grid--con-foto .hero__figure {
+      grid-column: 5 / span 8;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .creativalab .hero__media {
+      animation: cl-reveal 1.1s var(--ease) both;
+    }
+
+    .creativalab .hero__glow {
+      animation: cl-drift 18s ease-in-out infinite alternate;
+    }
+  }
+
+  /* Señales verificables del hero: sin métricas inventadas. */
+  .creativalab .senales {
+    display: grid;
+    gap: 1px;
+    margin-top: clamp(32px, 4vw, 56px);
+    border-top: 1px solid var(--line-strong);
+    background: var(--line);
+  }
+
+  .creativalab .senales li {
+    display: grid;
+    gap: 2px;
+    padding: 18px 0 20px;
+    background: var(--cream);
+  }
+
+  .creativalab .senales__v {
+    font-family: var(--serif);
+    font-size: clamp(2.1rem, 1.4rem + 1.6vw, 3rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .creativalab .senales__t {
+    max-width: 22ch;
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+    line-height: 1.4;
+  }
+
+  @media (min-width: 640px) {
+    .creativalab .senales {
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      column-gap: 1px;
+    }
+
+    .creativalab .senales li {
+      padding-inline: 20px;
+    }
+
+    .creativalab .senales li:first-child {
+      padding-left: 0;
+    }
+  }
+
+  /* ───── tesis ───── */
+
+  .creativalab .tesis {
+    border-block: 1px solid var(--line);
+    background: var(--paper);
+    padding-block: clamp(56px, 7vw, 112px);
+  }
+
+  .creativalab .tesis__in {
+    display: grid;
+    gap: 28px;
+  }
+
+  .creativalab .tesis p {
+    max-width: 26ch;
+    font-family: var(--serif);
+    font-size: clamp(1.9rem, 1rem + 3.6vw, 4rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .creativalab .tesis__nota {
+    max-width: 44ch;
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 900px) {
+    .creativalab .tesis__in {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      column-gap: 48px;
+      align-items: end;
+    }
+  }
+
+  /* ───── clientes ───── */
+
+  .creativalab .clients {
+    border-block: 1px solid var(--line);
+    padding-block: clamp(36px, 4vw, 56px);
+  }
+
+  .creativalab .clients__in {
+    display: grid;
+    gap: 24px;
+  }
+
+  .creativalab .clients__title {
+    max-width: 26ch;
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .creativalab .clients__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--line);
+    background: var(--line);
+  }
+
+  .creativalab .client {
+    display: grid;
+    place-items: center;
+    min-height: 104px;
+    padding: 20px;
+    background: var(--cream);
+  }
+
+  .creativalab .client img {
+    width: auto;
+    max-width: 72%;
+    max-height: 40px;
+    object-fit: contain;
+    filter: grayscale(1) brightness(0.2);
+    opacity: 0.85;
+    transition:
+      opacity 0.2s,
+      filter 0.2s;
+  }
+
+  .creativalab .client:hover img {
+    filter: none;
+    opacity: 1;
+  }
+
+  @media (min-width: 600px) {
+    .creativalab .clients__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1020px) {
+    .creativalab .clients__in {
+      grid-template-columns: 220px 1fr;
+      align-items: center;
+    }
+
+    .creativalab .clients__grid {
+      grid-column: 2;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  /* ───── estudio ───── */
+
+  .creativalab .studio__grid {
+    display: grid;
+    gap: 40px;
+  }
+
+  .creativalab .studio__copy {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+    max-width: 58ch;
+    color: var(--ink-2);
+  }
+
+  .creativalab .studio__copy .lead {
+    color: var(--ink);
+  }
+
+  .creativalab .studio__place {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .creativalab .studio__place .ico {
+    margin-top: 4px;
+  }
+
+  .creativalab .studio__figure {
+    position: relative;
+    justify-self: end;
+    width: 100%;
+    max-width: 460px;
+  }
+
+  .creativalab .studio__figure .media {
+    z-index: 1;
+    border-radius: 0 var(--radius) var(--radius) var(--radius);
+  }
+
+  .creativalab .studio__disc {
+    position: absolute;
+    top: -12%;
+    left: -26%;
+    z-index: 0;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 62% 38%,
+      #9db8ff 0%,
+      var(--blue) 46%,
+      #4a78ec 100%
+    );
+  }
+
+  @media (max-width: 899px) {
+    .creativalab .studio__figure {
+      justify-self: center;
+      max-width: 400px;
+      margin-top: 48px;
+    }
+
+    .creativalab .studio__disc {
+      left: -18%;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .creativalab .studio__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+      row-gap: 56px;
+    }
+
+    .creativalab .studio__head {
+      grid-column: 1 / span 7;
+    }
+
+    .creativalab .studio__copy {
+      grid-column: 1 / span 6;
+    }
+
+    .creativalab .studio__figure {
+      grid-row: 1 / span 2;
+      grid-column: 8 / span 5;
+      align-self: center;
+    }
+  }
+
+  /* ───── servicios ───── */
+
+  .creativalab .services {
+    border-block: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .creativalab .services__title {
+    max-width: 16ch;
+  }
+
+  .creativalab .svc-list {
+    border-top: 1px solid var(--ink);
+  }
+
+  .creativalab .svc {
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .creativalab .svc__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 20px;
+    align-items: start;
+    padding-block: clamp(24px, 3vw, 40px);
+  }
+
+  .creativalab .svc__num {
+    min-width: 1.6em;
+    padding-top: 2px;
+    color: var(--ink-3);
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.6rem);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .creativalab .svc__main {
+    min-width: 0;
+  }
+
+  .creativalab .svc__name {
+    font-size: var(--fs-h3);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+
+  .creativalab .svc__lead {
+    margin-top: 6px;
+    color: var(--ink-2);
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .creativalab .svc__text {
+    grid-column: 2;
+    max-width: 52ch;
+    color: var(--ink-2);
+  }
+
+  /* Plazo típico: responde la segunda pregunta del comprador sin publicar
+     precios. */
+  .creativalab .svc__plazo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    color: var(--ink);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  .creativalab .svc__plazo::before {
+    content: "";
+    width: 18px;
+    height: 1px;
+    background: var(--ink);
+  }
+
+  .creativalab .svc__toggle {
+    grid-column: 2;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 4px;
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    border-radius: 0;
+    background: none;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .creativalab .svc__toggle .ico--plus {
+    transition: transform 0.3s var(--ease);
+    transform: rotate(45deg);
+  }
+
+  .creativalab .svc__toggle[aria-expanded="false"] .ico--plus {
+    transform: none;
+  }
+
+  .creativalab .svc__head:hover .svc__num {
+    color: var(--ink);
+  }
+
+  .creativalab .svc__panel-in {
+    display: grid;
+    gap: 32px;
+    padding: 0 0 clamp(32px, 4vw, 56px);
+  }
+
+  .creativalab .svc__body {
+    display: grid;
+    gap: 18px;
+    align-content: start;
+    justify-items: start;
+  }
+
+  .creativalab .ticks {
+    display: grid;
+    gap: 8px;
+  }
+
+  .creativalab .ticks li {
+    position: relative;
+    padding-left: 22px;
+    color: var(--ink-2);
+  }
+
+  .creativalab .ticks li::before {
+    content: "";
+    position: absolute;
+    top: 0.78em;
+    left: 0;
+    width: 12px;
+    height: 1px;
+    background: var(--ink);
+  }
+
+  .creativalab .svc__note {
+    max-width: 56ch;
+    padding: 12px 14px;
+    border-left: 2px solid var(--blue);
+    background: rgba(86, 135, 255, 0.08);
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+  }
+
+  @media (min-width: 640px) {
+    .creativalab .ticks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 32px;
+    }
+  }
+
+  @media (min-width: 1020px) {
+    .creativalab .svc__head {
+      grid-template-columns: 90px minmax(0, 5fr) minmax(0, 5fr) auto;
+      column-gap: 32px;
+    }
+
+    .creativalab .svc__text {
+      grid-column: 3;
+    }
+
+    .creativalab .svc__toggle {
+      grid-column: 4;
+      justify-self: end;
+    }
+
+    .creativalab .svc__panel-in {
+      grid-template-columns: 90px minmax(0, 7fr) minmax(0, 3fr);
+      column-gap: 32px;
+    }
+
+    .creativalab .svc__body {
+      grid-column: 2;
+    }
+
+    .creativalab .svc__visual {
+      grid-column: 3;
+    }
+  }
+
+  /* Banda de cruce al Pack Impulso Digital */
+  /* ───── portafolio ───── */
+
+  .creativalab .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .creativalab .chip {
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: transparent;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  .creativalab .chip:hover {
+    border-color: var(--ink);
+  }
+
+  .creativalab .chip[aria-pressed="true"] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .creativalab .works {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px 24px;
+  }
+
+  .creativalab .work {
+    min-width: 0;
+  }
+
+  .creativalab .work__link {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    text-decoration: none;
+  }
+
+  .creativalab .work .media {
+    border-radius: 12px;
+  }
+
+  .creativalab .work .media img {
+    transition: transform 0.8s var(--ease);
+  }
+
+  .creativalab .work__link:hover .media img {
+    transform: scale(1.03);
+  }
+
+  .creativalab .work__meta {
+    display: grid;
+    gap: 2px;
+  }
+
+  .creativalab .work__name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .creativalab .work__info {
+    color: var(--ink-3);
+    font-size: var(--fs-small);
+  }
+
+  .creativalab .work__go {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--cream);
+  }
+
+  @media (min-width: 760px) {
+    .creativalab .works {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .creativalab .work--xl {
+      grid-column: span 12;
+    }
+
+    .creativalab .work--m {
+      grid-column: span 7;
+    }
+
+    .creativalab .work--s {
+      grid-column: span 5;
+    }
+
+    .creativalab .work--m + .work--m {
+      grid-column: span 6;
+    }
+  }
+
+  @media (min-width: 1020px) {
+    .creativalab .work--xl {
+      grid-column: 1 / span 9;
+    }
+
+    .creativalab .work--xl:nth-child(6n) {
+      grid-column: 4 / span 9;
+    }
+
+    .creativalab .work--s {
+      grid-column: span 4;
+    }
+
+    .creativalab .work--m {
+      grid-column: span 8;
+    }
+
+    .creativalab .work--m + .work--m {
+      grid-column: span 7;
+    }
+
+    .creativalab .work--m + .work--m + .work--s {
+      grid-column: span 5;
+    }
+  }
+
+  /* ───── metodología ───── */
+
+  .creativalab .method {
+    overflow: clip;
+  }
+
+  .creativalab .method__bloom {
+    position: absolute;
+    bottom: -10%;
+    left: -20%;
+    z-index: -1;
+    width: min(1100px, 140vw);
+    aspect-ratio: 2.2;
+    background: radial-gradient(
+      closest-side,
+      rgba(86, 135, 255, 0.34),
+      rgba(86, 135, 255, 0.1) 60%,
+      rgba(86, 135, 255, 0)
+    );
+    filter: blur(10px);
+    pointer-events: none;
+  }
+
+  .creativalab .method__head {
+    display: grid;
+    gap: 28px;
+    margin-bottom: clamp(48px, 6vw, 96px);
+  }
+
+  .creativalab .method__intro {
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 900px) {
+    .creativalab .method__head {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      column-gap: 24px;
+      align-items: end;
+    }
+
+    .creativalab .method__intro {
+      grid-column: 2;
+    }
+  }
+
+  .creativalab .steps {
+    position: relative;
+    display: grid;
+  }
+
+  .creativalab .step {
+    position: relative;
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding: 0 0 48px 48px;
+  }
+
+  .creativalab .step::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: -12px;
+    left: 11px;
+    width: 1px;
+    background: var(--line-strong);
+  }
+
+  .creativalab .step:last-child::before {
+    display: none;
+  }
+
+  .creativalab .step__node {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      var(--blue) 0 34%,
+      rgba(86, 135, 255, 0.25) 36% 100%
+    );
+  }
+
+  .creativalab .step__n {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(3.4rem, 2rem + 5vw, 6.5rem);
+    font-weight: 500;
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+  }
+
+  .creativalab .step__name {
+    font-size: var(--fs-h3);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .creativalab .step__text {
+    max-width: 40ch;
+    color: var(--ink-2);
+  }
+
+  .creativalab .step__result {
+    display: grid;
+    gap: 4px;
+    max-width: 34ch;
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-strong);
+    font-weight: 600;
+  }
+
+  .creativalab .step__result .kicker {
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 1020px) {
+    .creativalab .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: auto 56px auto auto auto;
+      column-gap: 32px;
+    }
+
+    /* Línea de conexión a la altura de los nodos. */
+    .creativalab .steps::before {
+      content: "";
+      position: absolute;
+      top: calc(clamp(3.4rem, 2rem + 5vw, 6.5rem) * 0.8 + 12px + 28px);
+      right: 0;
+      left: 0;
+      height: 1px;
+      background: var(--line-strong);
+    }
+
+    .creativalab .step {
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      padding: 0;
+    }
+
+    .creativalab .step::before {
+      display: none;
+    }
+
+    .creativalab .step__node {
+      position: relative;
+      z-index: 1;
+      grid-row: 2;
+      align-self: center;
+    }
+  }
+
+  /* ───── producto propio ───── */
+
+  .creativalab .producto {
+    border-block: 1px solid var(--line);
+    background: var(--ink);
+    color: var(--cream);
+    padding-block: clamp(64px, 8vw, 120px);
+  }
+
+  .creativalab .producto__in {
+    display: grid;
+    gap: 32px;
+  }
+
+  .creativalab .producto .eyebrow {
+    color: rgba(245, 245, 240, 0.72);
+  }
+
+  .creativalab .producto .eyebrow::after {
+    background: rgba(245, 245, 240, 0.3);
+  }
+
+  .creativalab .producto .eyebrow__n {
+    color: var(--cream);
+  }
+
+  .creativalab .producto__titulo {
+    max-width: 24ch;
+    font-size: clamp(1.8rem, 1.1rem + 2.6vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .creativalab .producto__texto {
+    max-width: 52ch;
+    color: rgba(245, 245, 240, 0.78);
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+  }
+
+  .creativalab .producto__cierre {
+    max-width: 30ch;
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 1rem + 1.6vw, 2.2rem);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .creativalab .producto .btn--ghost {
+    border-color: rgba(245, 245, 240, 0.4);
+    color: var(--cream);
+  }
+
+  .creativalab .producto .btn--ghost:hover {
+    border-color: var(--cream);
+  }
+
+  .creativalab .producto :focus-visible {
+    outline-color: var(--cream);
+  }
+
+  @media (min-width: 900px) {
+    .creativalab .producto__in {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      column-gap: 64px;
+      align-items: start;
+    }
+
+    .creativalab .producto__lado {
+      display: grid;
+      gap: 28px;
+      justify-items: start;
+    }
+  }
+
+  /* ───── equipo ───── */
+
+  .creativalab .team__head {
+    display: grid;
+    gap: 0;
+    margin-bottom: clamp(48px, 6vw, 88px);
+  }
+
+  .creativalab .team__head .h2 {
+    max-width: 20ch;
+  }
+
+  .creativalab .team__text {
+    max-width: 60ch;
+    margin-top: 28px;
+    color: var(--ink-2);
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+  }
+
+  @media (min-width: 1020px) {
+    .creativalab .team__head {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: 48px;
+      align-items: end;
+    }
+
+    .creativalab .team__head .eyebrow {
+      grid-column: 1 / -1;
+    }
+
+    .creativalab .team__text {
+      margin-top: 0;
+    }
+  }
+
+  .creativalab .members {
+    display: grid;
+    gap: 48px 24px;
+  }
+
+  .creativalab .member {
+    display: grid;
+    gap: 18px;
+    align-content: start;
+  }
+
+  .creativalab .member .media {
+    border-radius: 4px;
+  }
+
+  .creativalab .member--2 .media {
+    border-radius: var(--radius) var(--radius) 4px 4px;
+  }
+
+  .creativalab .member__body {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+  }
+
+  .creativalab .member__name {
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .creativalab .member__role {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .creativalab .member__bio {
+    max-width: 42ch;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 680px) {
+    .creativalab .members {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1020px) {
+    .creativalab .members {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 32px;
+    }
+
+    .creativalab .members--con-foto .member--2 {
+      margin-top: 72px;
+    }
+
+    .creativalab .members--con-foto .member--3 {
+      margin-top: 24px;
+    }
+  }
+
+  .creativalab .gallery__title {
+    margin-bottom: 24px;
+    font-size: var(--fs-h3);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .creativalab .gallery__grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .creativalab .gal .media {
+    border-radius: 6px;
+  }
+
+  .creativalab .gal--large .media {
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 760px) {
+    .creativalab .gallery__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .creativalab .gal--large {
+      grid-row: span 2;
+      grid-column: 1 / span 7;
+    }
+
+    .creativalab .gal--large .media {
+      min-height: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+    }
+
+    .creativalab .gal--small {
+      grid-column: 8 / span 5;
+    }
+
+    .creativalab .gal--wide {
+      grid-column: 3 / span 10;
+    }
+  }
+
+  /* ───── garantías ───── */
+
+  .creativalab .garantias {
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .creativalab .garantias__grid {
+    display: grid;
+    gap: 1px;
+    border-top: 1px solid var(--ink);
+    background: var(--line);
+  }
+
+  .creativalab .garantias__grid li {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 24px 0 28px;
+    background: var(--paper);
+  }
+
+  .creativalab .garantias__t {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .creativalab .garantias__d {
+    max-width: 38ch;
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+
+  @media (min-width: 760px) {
+    .creativalab .garantias__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1px;
+    }
+
+    .creativalab .garantias__grid li {
+      padding-inline: 28px;
+    }
+
+    .creativalab .garantias__grid li:nth-child(odd) {
+      padding-left: 0;
+    }
+  }
+
+  @media (min-width: 1020px) {
+    .creativalab .garantias__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .creativalab .garantias__grid li:nth-child(odd) {
+      padding-left: 28px;
+    }
+
+    .creativalab .garantias__grid li:nth-child(3n + 1) {
+      padding-left: 0;
+    }
+  }
+
+  /* ───── contacto ───── */
+
+  .creativalab .contact {
+    overflow: clip;
+    border-top: 1px solid var(--line);
+  }
+
+  .creativalab .contact__horizon {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    z-index: -1;
+    width: min(1600px, 180vw);
+    aspect-ratio: 1.6;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgba(86, 135, 255, 0.85),
+      rgba(86, 135, 255, 0.45) 45%,
+      rgba(86, 135, 255, 0)
+    );
+    filter: blur(6px);
+    translate: -50% 52%;
+    pointer-events: none;
+  }
+
+  .creativalab .contact__grid {
+    display: grid;
+    gap: 48px;
+  }
+
+  .creativalab .contact__intro {
+    display: grid;
+    gap: 24px;
+    align-content: start;
+  }
+
+  .creativalab .contact__intro .lead {
+    color: var(--ink-2);
+  }
+
+  .creativalab .contact__direct {
+    display: grid;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .creativalab .contact__direct li {
+    display: grid;
+    gap: 2px;
+    font-weight: 600;
+  }
+
+  .creativalab .selectable {
+    user-select: all;
+  }
+
+  /* Qué pasa después de escribir: el paso que casi nadie publica. */
+  .creativalab .pasos {
+    display: grid;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-strong);
+    counter-reset: paso;
+  }
+
+  .creativalab .pasos li {
+    display: flex;
+    gap: 12px;
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    counter-increment: paso;
+  }
+
+  .creativalab .pasos li::before {
+    content: counter(paso);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  @media (min-width: 1020px) {
+    .creativalab .contact__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: 64px;
+    }
+
+    .creativalab .contact__intro {
+      position: sticky;
+      top: 120px;
+      align-self: start;
+    }
+  }
+
+  /* ───── formulario ───── */
+
+  .creativalab .form-shell {
+    padding: clamp(20px, 3.4vw, 48px);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow: 0 30px 60px -40px rgba(21, 21, 20, 0.35);
+  }
+
+  .creativalab .form {
+    display: grid;
+    gap: 22px 20px;
+  }
+
+  .creativalab .form__req {
+    grid-column: 1 / -1;
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+  }
+
+  .creativalab .field {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .creativalab .field--full {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 640px) {
+    .creativalab .form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .creativalab .field label {
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  .creativalab .req {
+    color: #b8322a;
+  }
+
+  .creativalab .opt {
+    margin-left: 4px;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+
+  .creativalab .field input:not([type="radio"]):not([type="checkbox"]),
+  .creativalab .field textarea,
+  .creativalab .select select {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--cream);
+    font-size: 1rem;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+
+  .creativalab .field textarea {
+    min-height: 120px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .creativalab .field input:focus,
+  .creativalab .field textarea:focus,
+  .creativalab .select select:focus {
+    border-color: var(--ink);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(86, 135, 255, 0.45);
+  }
+
+  .creativalab .field [aria-invalid="true"] {
+    border-color: #b8322a !important;
+  }
+
+  .creativalab .select {
+    position: relative;
+  }
+
+  .creativalab .select select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 44px;
+    cursor: pointer;
+  }
+
+  .creativalab .select::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .creativalab .field__hint {
+    color: var(--ink-3);
+    font-size: 0.8125rem;
+  }
+
+  .creativalab .field__err {
+    color: #a52a22;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .creativalab .field__err:empty {
+    display: none;
+  }
+
+  .creativalab .fieldset legend {
+    margin-bottom: 10px;
+    padding: 0;
+  }
+
+  /* Trampa para bots: invisible y fuera del flujo de tabulación. */
+  .creativalab .form__foot {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+    padding-top: 8px;
+  }
+
+  /* ───── FAQ ───── */
+
+  .creativalab .faq {
+    border-top: 1px solid var(--ink);
+  }
+
+  .creativalab .faq__item {
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .creativalab .faq__btn {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    min-height: 44px;
+    padding: 20px 0;
+    border: 0;
+    background: none;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .creativalab .faq__btn .ico--plus {
+    margin-top: 3px;
+    transition: transform 0.3s var(--ease);
+    transform: rotate(45deg);
+  }
+
+  .creativalab .faq__btn[aria-expanded="false"] .ico--plus {
+    transform: none;
+  }
+
+  .creativalab .faq__panel {
+    max-width: 60ch;
+    padding-bottom: 24px;
+    color: var(--ink-2);
+  }
+
+  /* ───── pack ───── */
+
+  .creativalab .pack {
+    padding-block: clamp(24px, 3vw, 48px) 0;
+  }
+
+  .creativalab .pack__card {
+    position: relative;
+    display: grid;
+    gap: clamp(28px, 4vw, 48px);
+    overflow: hidden;
+    isolation: isolate;
+    padding: clamp(28px, 6vw, 96px) clamp(20px, 6vw, 96px)
+      clamp(28px, 4vw, 56px);
+    border-radius: clamp(20px, 2.6vw, 36px);
+    background:
+      radial-gradient(
+        90% 80% at 85% 0%,
+        var(--blue) 0%,
+        rgba(86, 135, 255, 0.85) 30%,
+        rgba(86, 135, 255, 0.35) 62%,
+        rgba(86, 135, 255, 0) 88%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(86, 135, 255, 0.55) 0%,
+        rgba(86, 135, 255, 0.08) 75%,
+        rgba(86, 135, 255, 0) 100%
+      ),
+      var(--cream);
+  }
+
+  .creativalab .pack__card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--grain);
+    opacity: 0.18;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+  }
+
+  .creativalab .pack__shape {
+    position: absolute;
+    right: -8%;
+    bottom: -30%;
+    z-index: -1;
+    width: min(560px, 80vw);
+    aspect-ratio: 1;
+    border: 1px solid rgba(21, 21, 20, 0.22);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 clamp(28px, 5vw, 64px) rgba(245, 245, 240, 0.25);
+  }
+
+  .creativalab .pack__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(21, 21, 20, 0.35);
+  }
+
+  .creativalab .pack__label {
+    max-width: 44ch;
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  .creativalab .pack__name {
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.3rem);
+    line-height: 1;
+  }
+
+  .creativalab .pack__title {
+    max-width: 16ch;
+    font-size: clamp(2.3rem, 1.1rem + 4.6vw, 5.6rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .creativalab .pack__grid {
+    display: grid;
+    gap: 32px;
+  }
+
+  .creativalab .pack__copy {
+    display: grid;
+    gap: 16px;
+    max-width: 46ch;
+    font-size: var(--fs-lead);
+  }
+
+  .creativalab .pack__components {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+
+  .creativalab .pack__components .kicker {
+    color: var(--ink);
+  }
+
+  .creativalab .pack__list {
+    display: grid;
+    border-top: 1px solid rgba(21, 21, 20, 0.35);
+  }
+
+  .creativalab .pack__list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(21, 21, 20, 0.2);
+    font-weight: 600;
+  }
+
+  .creativalab .pack__plazo {
+    margin-left: auto;
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .creativalab .pack__foot {
+    display: grid;
+    gap: 22px;
+    justify-items: start;
+    padding: clamp(20px, 2.6vw, 32px);
+    border-radius: var(--radius);
+    background: rgba(245, 245, 240, 0.78);
+  }
+
+  .creativalab .pack__closing {
+    max-width: 60ch;
+  }
+
+  .creativalab .pack__note {
+    max-width: 80ch;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+  }
+
+  @media (min-width: 900px) {
+    .creativalab .pack__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      column-gap: 64px;
+    }
+
+    .creativalab .pack__foot {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 40px;
+    }
+  }
+
+  /* ───── pie ───── */
+
+  .creativalab .cl-pie {
+    background: var(--ink);
+    color: var(--cream);
+    padding-block: clamp(56px, 7vw, 104px)
+      calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .creativalab .cl-pie__top {
+    display: grid;
+    gap: 40px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(245, 245, 240, 0.2);
+  }
+
+  .creativalab .cl-pie__brand {
+    display: grid;
+    gap: 20px;
+  }
+
+  .creativalab .cl-pie__brand p:last-child {
+    max-width: 30ch;
+    color: rgba(245, 245, 240, 0.75);
+  }
+
+  .creativalab .cl-pie__col {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+
+  .creativalab .cl-pie__col .kicker {
+    color: rgba(245, 245, 240, 0.6);
+  }
+
+  .creativalab .cl-pie__col ul {
+    display: grid;
+    gap: 8px;
+  }
+
+  .creativalab .cl-pie a {
+    text-decoration: none;
+  }
+
+  .creativalab .cl-pie a:hover {
+    text-decoration: underline;
+  }
+
+  .creativalab .cl-pie__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 24px;
+    color: rgba(245, 245, 240, 0.7);
+    font-size: 0.8125rem;
+  }
+
+  @media (min-width: 760px) {
+    .creativalab .cl-pie__top {
+      grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ───── barra fija en móvil ───── */
+
+  .creativalab .barra-movil {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    gap: 10px;
+    padding: 10px max(12px, env(safe-area-inset-left, 0px))
+      calc(10px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--cream) 94%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: transform 0.3s var(--ease);
+  }
+
+  .creativalab .barra-movil .btn {
+    flex: 1;
+    min-height: 46px;
+    padding-inline: 14px;
+  }
+
+  .creativalab .barra-movil[aria-hidden="true"] {
+    transform: translateY(110%);
+    pointer-events: none;
+  }
+
+  @media (min-width: 1020px) {
+    .creativalab .barra-movil {
+      display: none;
+    }
+  }
+}
+
+/* ====================== ANIMACIONES ===================== */
+
+@keyframes cl-reveal {
+  from {
+    transform: translateY(14px);
+    clip-path: inset(0 0 14% 0 round var(--radius));
+  }
+  to {
+    transform: none;
+    clip-path: inset(0 0 0 0 round var(--radius));
+  }
+}
+
+@keyframes cl-drift {
+  to {
+    transform: translate(-6%, 8%) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.creativalab) {
+    scroll-behavior: auto;
+  }
+
+  .creativalab *,
+  .creativalab *::before,
+  .creativalab *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ================== TEXTO LARGO (legales) ================ */
+
+.creativalab .legal {
+  max-width: 68ch;
+}
+
+.creativalab .legal > * + * {
+  margin-top: 1.1em;
+}
+
+.creativalab .legal h1,
+.creativalab .legal h2 {
+  margin-top: 1.6em;
+}
+
+.creativalab .legal .kicker {
+  margin-bottom: 0.8em;
+}
+
+.creativalab .legal p {
+  color: var(--ink-2);
+}
+
+.creativalab .legal .lead,
+.creativalab .legal .pasos li {
+  color: var(--ink);
+}
+
+/* ============ CIERRE: CONFIANZA Y WHATSAPP ============ */
+
+/* Las tres señales de confianza, dentro del bloque de contacto. */
+.creativalab .confianza {
+  display: grid;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.creativalab .confianza li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.creativalab .confianza li::before {
+  content: "";
+  position: absolute;
+  top: 0.72em;
+  left: 0;
+  width: 12px;
+  height: 1px;
+  background: var(--ink);
+}
+
+.creativalab .confianza strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Confirmación después de abrir WhatsApp. */
+.creativalab .form-listo {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  padding-block: clamp(8px, 2vw, 24px);
+}
+
+.creativalab .form-listo__marca {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--ink);
+}
+
+.creativalab .form-listo__texto {
+  max-width: 28ch;
+  font-size: clamp(1.25rem, 1rem + 1.1vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.creativalab button.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+/* Direcciones y correos no deben romper la caja en pantallas de 320 px. */
+.creativalab .contact__direct a,
+.creativalab .cl-pie a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1020px) {
+  /* La barra fija de WhatsApp tapa el final del pie: le dejamos su espacio. */
+  .creativalab .cl-pie {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 1020px) {
+  /* Animar una capa borrosa a pantalla completa cuesta cuadros en un Android
+     de gama media: en móvil el resplandor se queda quieto. */
+  .creativalab .hero__glow {
+    animation: none;
+  }
+}
+
+@media (max-width: 460px) {
+  /* Botones a todo el ancho: en un celular angosto, dos CTA uno al lado del
+     otro quedan con el texto partido y el área de toque chica. */
+  .creativalab .actions {
+    display: grid;
+    width: 100%;
+  }
+
+  .creativalab .actions .btn {
+    width: 100%;
+  }
+
+  .creativalab .btn--lg {
+    padding-inline: 18px;
+  }
+
+  /* El número grande de cada etapa se come la pantalla en móvil. */
+  .creativalab .step__n {
+    font-size: clamp(2.6rem, 2rem + 4vw, 4rem);
+  }
+
+  .creativalab .step {
+    padding-left: 40px;
+    padding-bottom: 36px;
+  }
+}
