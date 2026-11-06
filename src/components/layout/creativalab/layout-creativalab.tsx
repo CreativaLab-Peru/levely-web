@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { Outlet, useLocation } from "react-router-dom"
+import { useFavicon } from "@/lib/use-favicon"
 import { Cabecera } from "./cabecera"
 import { Pie } from "./pie"
 
@@ -17,10 +18,16 @@ function useScrollDeRuta() {
   }, [hash, pathname])
 }
 
+/** El estudio es otra marca: también cambia el icono de la pestaña.
+ *  Si cambia el archivo, hay que cambiarlo igual en
+ *  scripts/prerender-consultoria.mjs, que lo escribe en el HTML servido. */
+const ICONO = "/favicon_creativalab.png"
+
 /** Cáscara propia del estudio: no comparte cabecera, pie ni tema con el sitio
  *  de Levely. Los estilos viven acotados a `.creativalab`. */
 export default function LayoutCreativaLab() {
   useScrollDeRuta()
+  useFavicon(ICONO)
 
   return (
     <div className="creativalab">

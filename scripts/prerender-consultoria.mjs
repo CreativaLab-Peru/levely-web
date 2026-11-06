@@ -25,6 +25,12 @@ const SITIO = "https://joinlevely.com"
  *  dejarla en public/. Mientras no exista, se usa la de Levely. */
 const OG_CREATIVALAB = "/og-creativalab.png"
 
+/** Icono propio del estudio. Se escribe en el HTML servido para que la
+ *  pestaña ya salga bien en la primera pintada, sin esperar a React.
+ *  En la navegación del lado del cliente lo cambia useFavicon, en
+ *  src/components/layout/creativalab/layout-creativalab.tsx. */
+const ICONO_CREATIVALAB = "/favicon_creativalab.png"
+
 const RUTAS = [
   {
     ruta: "consultoria",
@@ -32,6 +38,7 @@ const RUTAS = [
     descripcion:
       "Diseño web, contenido y edición con IA, automatización y lanzamientos para empresas, instituciones y startups. Desde Cusco, construimos contigo.",
     imagen: OG_CREATIVALAB,
+    icono: ICONO_CREATIVALAB,
   },
   {
     ruta: "consultoria-startup",
@@ -40,6 +47,7 @@ const RUTAS = [
     descripcion:
       "Conseguiste el financiamiento de Startup Perú o ProInnóvate. Convertimos tus actividades aprobadas en entregables: web o MVP, contenido de lanzamiento, automatizaciones e integraciones.",
     imagen: OG_CREATIVALAB,
+    icono: ICONO_CREATIVALAB,
   },
 ]
 
@@ -69,6 +77,14 @@ function reemplazarMeta(html, atributo, nombre, valor) {
   return html.replace(patron, `$1${escapar(valor)}$2`)
 }
 
+/** Reemplaza el href del <link rel="icon"> ya presente en el HTML. */
+function reemplazarIcono(html, href) {
+  return html.replace(
+    /(<link\s+rel="icon"[^>]*\shref=")[^"]*(")/i,
+    `$1${escapar(href)}$2`
+  )
+}
+
 const plantilla = await readFile(join(DIST, "index.html"), "utf8")
 const hayOgPropio = await existe(join(DIST, OG_CREATIVALAB.replace(/^\//, "")))
 
@@ -78,7 +94,7 @@ if (!hayOgPropio) {
   )
 }
 
-for (const { ruta, titulo, descripcion, imagen } of RUTAS) {
+for (const { ruta, titulo, descripcion, imagen, icono } of RUTAS) {
   const url = `${SITIO}/${ruta}`
   const og = hayOgPropio ? `${SITIO}${imagen}` : `${SITIO}/og-image.png`
 
@@ -86,6 +102,7 @@ for (const { ruta, titulo, descripcion, imagen } of RUTAS) {
     .replace(/<title>[^<]*<\/title>/i, `<title>${escapar(titulo)}</title>`)
     .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/i, `$1${url}$2`)
 
+  html = reemplazarIcono(html, icono)
   html = reemplazarMeta(html, "name", "description", descripcion)
   html = reemplazarMeta(html, "property", "og:title", titulo)
   html = reemplazarMeta(html, "property", "og:description", descripcion)
