@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom"
+import { Flecha } from "@/components/v2/flecha"
 import { useExplorador } from "../hooks/use-explorador"
 import { FiltrosExplorador } from "./filtros-explorador"
 import { TarjetaOportunidad } from "./tarjeta-oportunidad"
@@ -66,7 +68,15 @@ export function Explorador() {
             </div>
           )}
 
-          {/* El prototipo remata con un enlace a /oportunidades, vista aún sin portar. */}
+          <div className="mt-8">
+            <Link
+              to="/oportunidades"
+              className="group/more inline-flex min-h-11 items-center gap-2 font-bold underline-offset-4 hover:underline"
+            >
+              Ver todas las oportunidades
+              <Flecha className="bg-optimiza text-oscuro group-hover/more:translate-x-0.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

@@ -21,33 +21,38 @@ const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const DIST = join(RAIZ, "dist")
 const SITIO = "https://joinlevely.com"
 
-/** TODO: reemplazar por una imagen propia de CreativaLab (1200×630) y
- *  dejarla en public/. Mientras no exista, se usa la de Levely. */
-const OG_CREATIVALAB = "/og-creativalab.png"
-
-/** Icono propio del estudio. Se escribe en el HTML servido para que la
- *  pestaña ya salga bien en la primera pintada, sin esperar a React.
- *  En la navegación del lado del cliente lo cambia useFavicon, en
- *  src/components/layout/creativalab/layout-creativalab.tsx. */
-const ICONO_CREATIVALAB = "/favicon_creativalab.png"
 
 const RUTAS = [
   {
-    ruta: "consultoria",
-    titulo: "CreativaLab · Estudio de diseño y tecnología | Levely",
+    ruta: "pro",
+    titulo:
+      "Levely Pro: un radar con IA para las oportunidades que te importan | Levely",
     descripcion:
-      "Diseño web, contenido y edición con IA, automatización y lanzamientos para empresas, instituciones y startups. Desde Cusco, construimos contigo.",
-    imagen: OG_CREATIVALAB,
-    icono: ICONO_CREATIVALAB,
+      "Un radar con inteligencia artificial que vigila las fuentes que te importan, filtra lo que de verdad aplica y te avisa por correo, WhatsApp, Google Sheets o Notion.",
   },
   {
-    ruta: "consultoria-startup",
-    titulo:
-      "Pack Impulso Digital · Para startups con financiamiento de ProInnóvate | Levely",
+    ruta: "oportunidades",
+    titulo: "Todas las oportunidades | Levely",
     descripcion:
-      "Conseguiste el financiamiento de Startup Perú o ProInnóvate. Convertimos tus actividades aprobadas en entregables: web o MVP, contenido de lanzamiento, automatizaciones e integraciones.",
-    imagen: OG_CREATIVALAB,
-    icono: ICONO_CREATIVALAB,
+      "Becas, fellowships, voluntariados y concursos internacionales, con lo esencial: qué cubren, quién puede postular y cuándo cierran.",
+  },
+  {
+    ruta: "como-verificamos",
+    titulo: "Cómo verificamos cada oportunidad | Levely",
+    descripcion:
+      "Cada ficha de Levely dice de dónde sale la información y cuándo la revisamos: fuente oficial, fechas en hora de Lima y qué cubre cada beca.",
+  },
+  {
+    ruta: "universidades",
+    titulo: "Un boletín de becas con la marca de tu institución | Levely",
+    descripcion:
+      "Levely arma un boletín co-branded de becas, fellowships y concursos internacionales para los estudiantes y egresados de tu universidad.",
+  },
+  {
+    ruta: "patrocinios",
+    titulo: "Patrocina el boletín de becas de Levely | Levely",
+    descripcion:
+      "Cada domingo, miles de jóvenes de Perú y Latinoamérica abren Levely para decidir a qué beca o concurso postular. Menciones, oportunidades destacadas y alianzas a medida.",
   },
 ]
 
@@ -77,32 +82,20 @@ function reemplazarMeta(html, atributo, nombre, valor) {
   return html.replace(patron, `$1${escapar(valor)}$2`)
 }
 
-/** Reemplaza el href del <link rel="icon"> ya presente en el HTML. */
-function reemplazarIcono(html, href) {
-  return html.replace(
-    /(<link\s+rel="icon"[^>]*\shref=")[^"]*(")/i,
-    `$1${escapar(href)}$2`
-  )
-}
-
 const plantilla = await readFile(join(DIST, "index.html"), "utf8")
-const hayOgPropio = await existe(join(DIST, OG_CREATIVALAB.replace(/^\//, "")))
+const og = `${SITIO}/og-image.png`
 
-if (!hayOgPropio) {
-  console.warn(
-    `prerender: falta public${OG_CREATIVALAB}; las vistas previas usarán la imagen de Levely.`
-  )
+if (!(await existe(join(DIST, "og-image.png")))) {
+  console.warn("prerender: falta public/og-image.png; las vistas previas saldrán sin imagen.")
 }
 
-for (const { ruta, titulo, descripcion, imagen, icono } of RUTAS) {
+for (const { ruta, titulo, descripcion } of RUTAS) {
   const url = `${SITIO}/${ruta}`
-  const og = hayOgPropio ? `${SITIO}${imagen}` : `${SITIO}/og-image.png`
 
   let html = plantilla
     .replace(/<title>[^<]*<\/title>/i, `<title>${escapar(titulo)}</title>`)
     .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/i, `$1${url}$2`)
 
-  html = reemplazarIcono(html, icono)
   html = reemplazarMeta(html, "name", "description", descripcion)
   html = reemplazarMeta(html, "property", "og:title", titulo)
   html = reemplazarMeta(html, "property", "og:description", descripcion)

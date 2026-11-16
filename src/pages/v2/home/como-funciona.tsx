@@ -1,3 +1,6 @@
+import { Link } from "react-router-dom"
+import { Flecha } from "@/components/v2/flecha"
+
 const pasos = [
   {
     titulo: "Identificamos",
@@ -57,6 +60,13 @@ export function ComoFunciona() {
           <p className="text-oscuro/85">
             Revisamos fechas y requisitos en la fuente oficial antes de enviar.
           </p>
+          <Link
+            to="/como-verificamos"
+            className="group/more inline-flex min-h-11 items-center gap-2 font-bold underline-offset-4 hover:underline"
+          >
+            Cómo verificamos
+            <Flecha className="bg-azul text-oscuro group-hover/more:translate-x-0.5" />
+          </Link>
         </div>
       </div>
     </section>

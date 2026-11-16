@@ -89,10 +89,15 @@ export function FiltrosExplorador({
   filtros,
   activos,
   onElegir,
+  buscador = false,
+  onBuscar,
 }: {
-  filtros: Partial<Record<Faceta, string>>
+  filtros: Partial<Record<Faceta, string>> & { q?: string }
   activos: number
   onElegir: (faceta: Faceta, valor: string) => void
+  /** Solo /oportunidades trae el campo de texto; la home filtra por facetas. */
+  buscador?: boolean
+  onBuscar?: (texto: string) => void
 }) {
   const [abierto, setAbierto] = useState(false)
   const principales = grupos.filter((grupo) => !grupo.secundario)
@@ -128,6 +133,22 @@ export function FiltrosExplorador({
           abierto ? "grid" : "hidden"
         )}
       >
+        {buscador && (
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-[8.5rem_1fr] sm:items-center">
+            <label htmlFor="buscar" className="text-sm font-bold">
+              Buscar
+            </label>
+            <input
+              id="buscar"
+              type="search"
+              value={filtros.q ?? ""}
+              onChange={(evento) => onBuscar?.(evento.target.value)}
+              placeholder="Ej. Chevening, maestría, Japón…"
+              className="min-h-12 w-full rounded-xl border-[1.5px] border-oscuro/55 bg-white px-4 placeholder:text-oscuro/70"
+            />
+          </div>
+        )}
+
         {principales.map((grupo) => (
           <Grupo
             key={grupo.faceta}

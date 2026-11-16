@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 import { Flecha } from "@/components/v2/flecha"
 import { REDES } from "@/pages/v2/config"
 import { LogoLevely } from "./logo-levely"
-import { navegacion } from "./enlaces"
+import { legales, navegacionPie } from "./enlaces"
 
 const redes = [
   { etiqueta: "Instagram", href: REDES.instagram, color: "bg-conecta" },
@@ -15,7 +15,7 @@ export function SiteFooter() {
     <footer className="bg-oscuro text-offwhite">
       <div className="contenedor grid grid-cols-1 gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr]">
         <div className="max-w-sm">
-          <LogoLevely className="h-7 sm:h-8" lazy />
+          <LogoLevely className="h-7 sm:h-8" tono="claro" lazy />
           <p className="mt-4 text-offwhite/80">
             Becas full funded, fellowships, voluntariados y concursos
             internacionales. Cada domingo en tu correo.
@@ -25,7 +25,7 @@ export function SiteFooter() {
         <nav aria-label="Pie de página">
           <h2 className="antetitulo text-optimiza">Levely</h2>
           <ul className="mt-3 grid gap-1">
-            {navegacion.map((enlace) => (
+            {navegacionPie.map((enlace) => (
               <li key={enlace.etiqueta}>
                 <Link
                   to={enlace.href}
@@ -65,16 +65,18 @@ export function SiteFooter() {
             © {new Date().getFullYear()} Levely. Hecho en Perú para
             Latinoamérica.
           </p>
-          <p>
-            Levely es un producto de{" "}
-            <Link
-              to="/consultoria"
-              className="underline underline-offset-4 hover:text-offwhite"
-            >
-              CreativaLab
-            </Link>
-            , estudio de diseño y tecnología.
-          </p>
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-1">
+            {legales.map((enlace) => (
+              <li key={enlace.etiqueta}>
+                <Link
+                  to={enlace.href}
+                  className="underline underline-offset-4 hover:text-offwhite"
+                >
+                  {enlace.etiqueta}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

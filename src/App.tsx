@@ -1,46 +1,53 @@
 import { Routes, Route } from "react-router-dom"
-import { Suspense } from "react"
+import { Suspense, lazy } from "react"
 import { ThemeProvider } from "@/components/theme-provider"
 import LayoutV2 from "@/components/layout/v2/layout-v2"
 import HomeV2 from "@/pages/v2/home/home-v2"
 import GraciasPage from "@/pages/v2/gracias/gracias-page"
-import HomePage from "@/pages/home/home-page"
-import LayoutCreativaLab from "@/components/layout/creativalab/layout-creativalab"
-import EstudioPage from "@/pages/creativalab/estudio/estudio-page"
-import StartupPage from "@/pages/creativalab/startup/startup-page"
-import PrivacidadCreativaLab from "@/pages/creativalab/privacidad/privacidad-page"
-import { RadarLanding } from "@/pages/radar/radar-landing.tsx"
-import PublicLayout from "@/components/layout/public-layout.tsx"
-import RadarCompaniesPage from "@/pages/radar/radar-companies-landing.tsx"
-// import ParaUniversidades from "@/pages/universities/para-universidades.tsx"
+
+// Las vistas secundarias van en su propio chunk: la home es la puerta de
+// entrada y no tiene por qué cargar el radar de /pro ni las legales.
+const ProPage = lazy(() => import("@/pages/v2/pro/pro-page"))
+const OportunidadesPage = lazy(
+  () => import("@/pages/v2/oportunidades/oportunidades-page")
+)
+const ComoVerificamosPage = lazy(
+  () => import("@/pages/v2/como-verificamos/como-verificamos-page")
+)
+const UniversidadesPage = lazy(
+  () => import("@/pages/v2/universidades/universidades-page")
+)
+const PatrociniosPage = lazy(
+  () => import("@/pages/v2/patrocinios/patrocinios-page")
+)
+const GraciasProPage = lazy(() => import("@/pages/v2/gracias/gracias-pro-page"))
+const PrivacidadPage = lazy(() => import("@/pages/v2/legales/privacidad-page"))
+const TerminosPage = lazy(() => import("@/pages/v2/legales/terminos-page"))
+const NoEncontradaPage = lazy(
+  () => import("@/pages/v2/no-encontrada/no-encontrada-page")
+)
 
 export function App() {
   return (
     <ThemeProvider defaultTheme="light" disableTransitionOnChange>
       <Suspense fallback={null}>
         <Routes>
-          {/* Sitio nuevo, portado de docs/Prototipo Levely.html */}
+          {/* Sitio de Levely, portado de docs/Prototipo_Levely.html */}
           <Route element={<LayoutV2 />}>
             <Route path="/" element={<HomeV2 />} />
+            <Route path="/oportunidades" element={<OportunidadesPage />} />
+            <Route path="/pro" element={<ProPage />} />
+            <Route path="/como-verificamos" element={<ComoVerificamosPage />} />
+            <Route path="/universidades" element={<UniversidadesPage />} />
+            <Route path="/patrocinios" element={<PatrociniosPage />} />
             <Route path="/gracias" element={<GraciasPage />} />
-          </Route>
-
-          {/* CreativaLab: el estudio tiene cáscara propia — cabecera, pie y
-              tema no se comparten con el sitio de Levely. */}
-          <Route element={<LayoutCreativaLab />}>
-            <Route path="/consultoria" element={<EstudioPage />} />
-            <Route path="/consultoria-startup" element={<StartupPage />} />
+            <Route path="/gracias-pro" element={<GraciasProPage />} />
             <Route
-              path="/consultoria/privacidad"
-              element={<PrivacidadCreativaLab />}
+              path="/politica-de-privacidad"
+              element={<PrivacidadPage />}
             />
-          </Route>
-
-          {/* Vistas anteriores: siguen vivas, ya no son la entrada del sitio. */}
-          <Route element={<PublicLayout />}>
-            <Route path="/inicio-anterior" element={<HomePage />} />
-            <Route path="/radar" element={<RadarLanding />} />
-            <Route path="/radar-empresas" element={<RadarCompaniesPage />} />
+            <Route path="/terminos-y-condiciones" element={<TerminosPage />} />
+            <Route path="*" element={<NoEncontradaPage />} />
           </Route>
         </Routes>
       </Suspense>

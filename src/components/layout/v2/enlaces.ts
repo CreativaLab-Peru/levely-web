@@ -1,20 +1,24 @@
-/** Navegación del sitio nuevo.
- *
- * De momento solo está portada la home del prototipo
- * (docs/Prototipo Levely.html), así que la navegación apunta a sus secciones.
- * Cuando existan las vistas propias, basta cambiar el href:
- *   Oportunidades    -> /oportunidades
- *   Levely Pro       -> /pro
- *   Cómo verificamos -> /como-verificamos
- * y volver a añadir Universidades, Patrocinios y las páginas legales.
- */
+/** Navegación del sitio, igual que en el prototipo. */
 export type Enlace = {
   etiqueta: string
   href: string
 }
 
+/** Cabecera y menú móvil. */
 export const navegacion: Enlace[] = [
-  { etiqueta: "Oportunidades", href: "/#explorador" },
-  { etiqueta: "Levely Pro", href: "/#pro" },
-  { etiqueta: "Cómo verificamos", href: "/#como" },
+  { etiqueta: "Oportunidades", href: "/oportunidades" },
+  { etiqueta: "Levely Pro", href: "/pro" },
+  { etiqueta: "Cómo verificamos", href: "/como-verificamos" },
+]
+
+/** El pie suma las dos vistas para instituciones. */
+export const navegacionPie: Enlace[] = [
+  ...navegacion,
+  { etiqueta: "Universidades", href: "/universidades" },
+  { etiqueta: "Patrocinios", href: "/patrocinios" },
+]
+
+export const legales: Enlace[] = [
+  { etiqueta: "Política de privacidad", href: "/politica-de-privacidad" },
+  { etiqueta: "Términos y condiciones", href: "/terminos-y-condiciones" },
 ]

@@ -24,8 +24,8 @@ export function Boletin() {
       <div className="contenedor grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <h2 id="recibes-titulo" className="text-titulo">
-            Cada semana, descubre nuevas <em>posibilidades</em> para estudiar,
-            impulsar tus proyectos y conectar con el mundo
+            Cada semana, descubre nuevas <em>posibilidades</em> para conectar
+            con el mundo
           </h2>
           <p className="mt-6 max-w-lg text-xl text-oscuro/85">
             Dedica cinco minutos a explorar lo que podría convertirse en tu

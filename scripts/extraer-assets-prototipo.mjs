@@ -1,10 +1,10 @@
 // Extrae las imágenes embebidas en base64 del prototipo estático a public/v2/.
-// Uso: node scripts/extraer-assets-prototipo.mjs "docs/Prototipo Levely.html"
+// Uso: node scripts/extraer-assets-prototipo.mjs docs/Prototipo_Levely.html
 import { createHash } from "node:crypto"
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 
-const entrada = process.argv[2] ?? "docs/Prototipo Levely.html"
+const entrada = process.argv[2] ?? "docs/Prototipo_Levely.html"
 const salida = "public/v2"
 const html = readFileSync(entrada, "utf8")
 
@@ -29,11 +29,33 @@ const nombres = {
   "dos-celulares-con-el-boletin": "universidades-cobranded",
 }
 
+/** Imágenes distintas que comparten el mismo alt. El orden es el de aparición
+ *  en el prototipo: el wordmark oscuro va en la cabecera (fondo claro) y el
+ *  claro en el pie (fondo oscuro). Antes el segundo pisaba al primero y la
+ *  cabecera quedaba con el logo blanco sobre blanco: invisible. */
+const variantes = {
+  "logo-levely": ["logo-levely", "logo-levely-claro"],
+}
+
 mkdirSync(salida, { recursive: true })
 
 const re = /<img\b[^>]*?>/g
 const porHash = new Map()
+const porBase = new Map()
 const escritos = []
+
+/** Nombre libre para `base`, respetando las variantes declaradas arriba. */
+const nombreLibre = (base) => {
+  const vistas = porBase.get(base) ?? 0
+  porBase.set(base, vistas + 1)
+  if (vistas === 0) return base
+  const declarada = variantes[base]?.[vistas]
+  if (declarada) return declarada
+  throw new Error(
+    `Dos imágenes distintas quieren llamarse "${base}". Declara la variante ` +
+      `en el mapa \`variantes\` de este script.`
+  )
+}
 
 for (const tag of html.match(re) ?? []) {
   const src = tag.match(/src="(data:image\/(\w+);base64,([^"]+))"/)
@@ -45,7 +67,7 @@ for (const tag of html.match(re) ?? []) {
 
   const alt = (tag.match(/alt="([^"]*)"/) ?? [, ""])[1]
   const base = alt ? (nombres[slug(alt)] ?? `aliado-${slug(alt)}`) : `imagen-${hash}`
-  const archivo = `${base}.${ext}`
+  const archivo = `${nombreLibre(base)}.${ext}`
   porHash.set(hash, archivo)
   writeFileSync(join(salida, archivo), bytes)
   escritos.push({ archivo, kb: Math.round(bytes.length / 1024), alt })

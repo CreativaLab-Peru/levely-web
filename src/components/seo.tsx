@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async"
 interface SeoProps {
   title: string
   description: string
-  path: string // ej: "/consultoria"
+  path: string // ej: "/pro"
   image?: string // URL absoluta, default og-image.png
   type?: "website" | "article"
 }

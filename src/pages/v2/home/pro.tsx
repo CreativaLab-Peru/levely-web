@@ -3,22 +3,25 @@ import { Flecha } from "@/components/v2/flecha"
 
 const beneficios = [
   {
-    etiqueta: "Optimiza",
-    color: "var(--color-optimiza)",
-    titulo: "Radar semanal",
-    texto: "Becas filtradas según tu perfil, con requisitos y fecha de cierre.",
+    etiqueta: "Empresas",
+    color: "var(--color-azul)",
+    titulo: "Para tu equipo",
+    texto:
+      "Fondos, licitaciones, becas o vacantes para tu organización o tus clientes.",
   },
   {
-    etiqueta: "Conecta",
+    etiqueta: "Personas",
     color: "var(--color-conecta)",
-    titulo: "Mentorías 1:1",
-    texto: "Revisamos contigo tu plan de postulación y tus documentos.",
+    titulo: "Para ti",
+    texto:
+      "Solo las becas a las que puedes postular, con mentorías 1:1 para prepararlas.",
   },
   {
-    etiqueta: "Crece",
-    color: "var(--color-crece)",
-    titulo: "Comunidad",
-    texto: "Un grupo de personas que postula a las mismas convocatorias.",
+    etiqueta: "Integraciones",
+    color: "var(--color-optimiza)",
+    titulo: "Donde ya trabajas",
+    texto:
+      "Avisos por correo o WhatsApp, y todo guardado en Google Sheets o Notion.",
   },
 ]
 
@@ -35,19 +38,15 @@ export function Pro() {
             ¿Quieres que busquemos <em>por ti</em>?
           </h2>
           <p className="mt-5 max-w-xl text-lg text-offwhite/85">
-            En una videollamada conocemos tu perfil: edad, carrera, nivel e
-            idiomas. Desde entonces, cada semana recibes solo las becas a las
-            que puedes postular, y te acompañamos hasta enviar tu postulación.
+            Levely Pro es un radar con IA que vigila las fuentes que te
+            importan, filtra lo que de verdad aplica y te avisa solo cuando hay
+            algo nuevo. Para empresas, instituciones y personas.
           </p>
-          <p className="mt-3 max-w-xl text-offwhite/75">
-            También trabajamos con empresas e instituciones.
-          </p>
-          {/* El prototipo apunta a /pro; hasta portar esa vista va al radar actual. */}
           <Link
-            to="/radar"
+            to="/pro"
             className="group/btn mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-[1.5px] border-offwhite/70 bg-transparent px-5 py-3 font-cuerpo text-[0.95rem] leading-none font-bold text-offwhite transition-[transform,background-color,box-shadow] duration-300 ease-(--ease-suave) hover:bg-offwhite hover:text-oscuro active:scale-[0.98]"
           >
-            <span>Quiero Levely Pro</span>
+            <span>Conoce Levely Pro</span>
             <Flecha className="bg-conecta text-oscuro group-hover/btn:translate-x-0.5" />
           </Link>
         </div>
