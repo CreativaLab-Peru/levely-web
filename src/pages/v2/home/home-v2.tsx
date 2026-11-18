@@ -21,7 +21,7 @@ export default function HomeV2() {
     <>
       <Seo
         title="Becas y oportunidades internacionales, cada domingo"
-        description="Becas full funded, fellowships, voluntariados y concursos internacionales, verificados y explicados en español. Cada domingo en tu correo."
+        description="Becas full funded, fellowships, voluntariados y concursos internacionales, verificados y explicados en español. Cada domingo en tu correo. "
         path="/"
       />
       <Hero />
