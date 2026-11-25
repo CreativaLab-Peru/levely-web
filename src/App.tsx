@@ -1,7 +1,8 @@
-import { Routes, Route } from "react-router-dom"
+import { Routes, Route, Navigate } from "react-router-dom"
 import { Suspense, lazy } from "react"
 import { ThemeProvider } from "@/components/theme-provider"
 import LayoutV2 from "@/components/layout/v2/layout-v2"
+import LayoutMinimo from "@/components/layout/v2/layout-minimo"
 import HomeV2 from "@/pages/v2/home/home-v2"
 import GraciasPage from "@/pages/v2/gracias/gracias-page"
 
@@ -21,6 +22,9 @@ const PatrociniosPage = lazy(
   () => import("@/pages/v2/patrocinios/patrocinios-page")
 )
 const GraciasProPage = lazy(() => import("@/pages/v2/gracias/gracias-pro-page"))
+const ConfirmacionPage = lazy(
+  () => import("@/pages/v2/confirmacion/confirmacion-page")
+)
 const PrivacidadPage = lazy(() => import("@/pages/v2/legales/privacidad-page"))
 const TerminosPage = lazy(() => import("@/pages/v2/legales/terminos-page"))
 const NoEncontradaPage = lazy(
@@ -48,6 +52,17 @@ export function App() {
             />
             <Route path="/terminos-y-condiciones" element={<TerminosPage />} />
             <Route path="*" element={<NoEncontradaPage />} />
+          </Route>
+
+          {/* Destino del correo de doble confirmación de Kit: sin menú ni
+              "Suscríbete gratis", que ya no vienen al caso. */}
+          <Route element={<LayoutMinimo />}>
+            <Route path="/confirmacion" element={<ConfirmacionPage />} />
+            {/* Alias por el typo con el que puede salir escrito el enlace. */}
+            <Route
+              path="/confirmcion"
+              element={<Navigate to="/confirmacion" replace />}
+            />
           </Route>
         </Routes>
       </Suspense>

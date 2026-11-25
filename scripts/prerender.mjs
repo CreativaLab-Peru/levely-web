@@ -11,7 +11,10 @@
  * barra final (sin el 301 que haría un directorio) y coincide con la canónica.
  * React Router sigue hidratando normal.
  *
- * Para agregar una ruta, basta sumarla a RUTAS.
+ * Para agregar una ruta, basta sumarla a RUTAS. Con `noindex: true` la
+ * página se sirve con <meta name="robots" content="noindex, follow">: es
+ * lo que corresponde a las vistas transaccionales, que no deben salir en
+ * Google ni competir con la home por la misma búsqueda.
  */
 import { access, mkdir, readFile, writeFile } from "node:fs/promises"
 import { dirname, join, resolve } from "node:path"
@@ -20,7 +23,6 @@ import { fileURLToPath } from "node:url"
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const DIST = join(RAIZ, "dist")
 const SITIO = "https://joinlevely.com"
-
 
 const RUTAS = [
   {
@@ -47,6 +49,13 @@ const RUTAS = [
     titulo: "Un boletín de becas con la marca de tu institución | Levely",
     descripcion:
       "Levely arma un boletín co-branded de becas, fellowships y concursos internacionales para los estudiantes y egresados de tu universidad.",
+  },
+  {
+    ruta: "confirmacion",
+    titulo: "¡Ya eres parte de Levely! | Levely",
+    descripcion:
+      "Tu suscripción quedó confirmada. Cada semana recibirás becas, fellowships y oportunidades internacionales seleccionadas y explicadas en español.",
+    noindex: true,
   },
   {
     ruta: "patrocinios",
@@ -86,10 +95,12 @@ const plantilla = await readFile(join(DIST, "index.html"), "utf8")
 const og = `${SITIO}/og-image.png`
 
 if (!(await existe(join(DIST, "og-image.png")))) {
-  console.warn("prerender: falta public/og-image.png; las vistas previas saldrán sin imagen.")
+  console.warn(
+    "prerender: falta public/og-image.png; las vistas previas saldrán sin imagen."
+  )
 }
 
-for (const { ruta, titulo, descripcion } of RUTAS) {
+for (const { ruta, titulo, descripcion, noindex = false } of RUTAS) {
   const url = `${SITIO}/${ruta}`
 
   let html = plantilla
@@ -97,6 +108,9 @@ for (const { ruta, titulo, descripcion } of RUTAS) {
     .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/i, `$1${url}$2`)
 
   html = reemplazarMeta(html, "name", "description", descripcion)
+  if (noindex) {
+    html = reemplazarMeta(html, "name", "robots", "noindex, follow")
+  }
   html = reemplazarMeta(html, "property", "og:title", titulo)
   html = reemplazarMeta(html, "property", "og:description", descripcion)
   html = reemplazarMeta(html, "property", "og:url", url)

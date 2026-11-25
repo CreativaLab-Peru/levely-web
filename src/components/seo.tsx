@@ -6,6 +6,9 @@ interface SeoProps {
   path: string // ej: "/pro"
   image?: string // URL absoluta, default og-image.png
   type?: "website" | "article"
+  /** Para páginas transaccionales (/gracias, /confirmacion): no deben
+   *  aparecer en Google ni competir con la home por la misma intención. */
+  noIndex?: boolean
 }
 
 const SITE_URL = "https://joinlevely.com"
@@ -17,6 +20,7 @@ export function Seo({
   path,
   image,
   type = "website",
+  noIndex = false,
 }: SeoProps) {
   const url = `${SITE_URL}${path}`
   const ogImage = image ?? DEFAULT_IMAGE
@@ -27,6 +31,7 @@ export function Seo({
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
+      {noIndex && <meta name="robots" content="noindex, follow" />}
 
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />

@@ -1,10 +1,5 @@
 import { Seo } from "@/components/seo"
-
-const COMPARTIR =
-  "https://wa.me/?text=" +
-  encodeURIComponent(
-    "Me suscribí a Levely: cada domingo llegan becas full funded y oportunidades internacionales explicadas en español. Suscríbete gratis: https://www.joinlevely.com/?ref=whatsapp"
-  )
+import { urlCompartirWhatsApp } from "../config"
 
 /**
  * Destino de los formularios del boletín.
@@ -34,7 +29,7 @@ export default function GraciasPage() {
               ¿Conoces a alguien que esté buscando becas?
             </h2>
             <a
-              href={COMPARTIR}
+              href={urlCompartirWhatsApp()}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-offwhite px-5 font-bold text-oscuro hover:bg-optimiza"

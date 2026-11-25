@@ -22,3 +22,17 @@ export const REDES = {
 export function urlWhatsApp(texto: string) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`
 }
+
+/** Buzón público de Levely. Es el remitente del boletín: /confirmacion pide
+ *  agregarlo a contactos para que el correo no caiga en Promociones. */
+export const CORREO = "hola@joinlevely.com"
+
+/** Mensaje con el que un suscriptor recomienda Levely.
+ *  Lo comparten /gracias y /confirmacion, así que vive aquí una sola vez. */
+export const MENSAJE_COMPARTIR =
+  "Me suscribí a Levely: cada domingo llegan becas full funded y oportunidades internacionales explicadas en español. Suscríbete gratis: https://www.joinlevely.com/?ref=whatsapp"
+
+/** Compartir por WhatsApp sin destinatario: lo elige quien comparte. */
+export function urlCompartirWhatsApp(texto: string = MENSAJE_COMPARTIR) {
+  return `https://wa.me/?text=${encodeURIComponent(texto)}`
+}
