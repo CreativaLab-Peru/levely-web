@@ -2,7 +2,7 @@ import { Link } from "react-router-dom"
 import { Flecha } from "@/components/v2/flecha"
 import { useExplorador } from "../hooks/use-explorador"
 import { FiltrosExplorador } from "./filtros-explorador"
-import { TarjetaOportunidad } from "./tarjeta-oportunidad"
+import { RejillaOportunidades } from "./rejilla-oportunidades"
 
 /** En la home mostramos hasta nueve; el resto vive en /oportunidades. */
 const LIMITE = 9
@@ -46,16 +46,9 @@ export function Explorador() {
           </div>
 
           {/* La clave fuerza el remontaje para que las tarjetas vuelvan a entrar. */}
-          <ul
-            key={JSON.stringify(filtros)}
-            className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {visibles.map((oportunidad) => (
-              <li key={oportunidad.id} className="entra flex">
-                <TarjetaOportunidad oportunidad={oportunidad} />
-              </li>
-            ))}
-          </ul>
+          <div key={JSON.stringify(filtros)}>
+            <RejillaOportunidades oportunidades={visibles} />
+          </div>
 
           {total === 0 && (
             <div className="mt-6 max-w-xl">

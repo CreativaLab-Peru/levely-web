@@ -12,6 +12,9 @@ const ProPage = lazy(() => import("@/pages/v2/pro/pro-page"))
 const OportunidadesPage = lazy(
   () => import("@/pages/v2/oportunidades/oportunidades-page")
 )
+const OportunidadDetallePage = lazy(
+  () => import("@/pages/v2/oportunidades/oportunidad-detalle-page")
+)
 const ComoVerificamosPage = lazy(
   () => import("@/pages/v2/como-verificamos/como-verificamos-page")
 )
@@ -20,6 +23,17 @@ const UniversidadesPage = lazy(
 )
 const PatrociniosPage = lazy(
   () => import("@/pages/v2/patrocinios/patrocinios-page")
+)
+const BecasPage = lazy(() => import("@/pages/v2/becas/becas-page"))
+const BecasPregradoPage = lazy(
+  () => import("@/pages/v2/becas/becas-pregrado-page")
+)
+const BecasPosgradoPage = lazy(
+  () => import("@/pages/v2/becas/becas-posgrado-page")
+)
+const MaestriasPage = lazy(() => import("@/pages/v2/maestrias/maestrias-page"))
+const IntercambiosPage = lazy(
+  () => import("@/pages/v2/intercambios/intercambios-page")
 )
 const GraciasProPage = lazy(() => import("@/pages/v2/gracias/gracias-pro-page"))
 const ConfirmacionPage = lazy(
@@ -40,10 +54,22 @@ export function App() {
           <Route element={<LayoutV2 />}>
             <Route path="/" element={<HomeV2 />} />
             <Route path="/oportunidades" element={<OportunidadesPage />} />
+            <Route
+              path="/oportunidades/:id"
+              element={<OportunidadDetallePage />}
+            />
             <Route path="/pro" element={<ProPage />} />
             <Route path="/como-verificamos" element={<ComoVerificamosPage />} />
             <Route path="/universidades" element={<UniversidadesPage />} />
             <Route path="/patrocinios" element={<PatrociniosPage />} />
+            <Route path="/becas" element={<BecasPage />} />
+            <Route path="/becas/pregrado" element={<BecasPregradoPage />} />
+            <Route path="/becas/posgrado" element={<BecasPosgradoPage />} />
+            <Route
+              path="/maestrias-en-el-extranjero"
+              element={<MaestriasPage />}
+            />
+            <Route path="/intercambios" element={<IntercambiosPage />} />
             <Route path="/gracias" element={<GraciasPage />} />
             <Route path="/gracias-pro" element={<GraciasProPage />} />
             <Route

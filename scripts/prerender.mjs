@@ -63,6 +63,48 @@ const RUTAS = [
     descripcion:
       "Cada domingo, miles de jóvenes de Perú y Latinoamérica abren Levely para decidir a qué beca o concurso postular. Menciones, oportunidades destacadas y alianzas a medida.",
   },
+  {
+    ruta: "becas",
+    titulo: "Becas internacionales, full funded y parciales | Levely",
+    descripcion:
+      "Becas full funded y parciales para estudiar en el extranjero, verificadas y explicadas en español. Filtra por nivel, país o idioma.",
+  },
+  {
+    ruta: "becas/pregrado",
+    titulo: "Becas de pregrado | Levely",
+    descripcion:
+      "Becas de pregrado, nacionales e internacionales, verificadas y explicadas en español: qué cubren, quién puede postular y cuándo cierran.",
+  },
+  {
+    ruta: "becas/posgrado",
+    titulo: "Becas de posgrado: maestría y doctorado en el extranjero | Levely",
+    descripcion:
+      "Becas de posgrado para maestría y doctorado en el extranjero, full funded y parciales, verificadas y explicadas en español.",
+  },
+  {
+    ruta: "maestrias-en-el-extranjero",
+    titulo: "Maestrías en el extranjero: becas full funded y parciales | Levely",
+    descripcion:
+      "Maestrías en el extranjero con beca full funded o parcial, verificadas y explicadas en español: qué cubren, requisitos y cuándo cierran.",
+  },
+  {
+    ruta: "intercambios",
+    titulo: "Intercambios académicos | Levely",
+    descripcion:
+      "Intercambios académicos internacionales: qué son, cómo se financian y cómo saber cuándo Levely verifica una convocatoria nueva.",
+  },
+  {
+    ruta: "oportunidades/chevening",
+    titulo: "Becas Chevening: requisitos y cómo postular | Levely",
+    descripcion:
+      "Programa de becas del gobierno británico para estudiar una maestría de un año en el Reino Unido. Revisa en la web oficial la convocatoria vigente, qué cubre y los requisitos.",
+  },
+  {
+    ruta: "oportunidades/fulbright-peru",
+    titulo: "Becas Fulbright: requisitos y cómo postular | Levely",
+    descripcion:
+      "Programa del gobierno de Estados Unidos para estudios de posgrado e intercambio. La comisión en Perú publica sus convocatorias; confirma ahí fechas, modalidades y cobertura.",
+  },
 ]
 
 function escapar(texto) {

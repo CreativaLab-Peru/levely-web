@@ -20,8 +20,8 @@ export default function HomeV2() {
   return (
     <>
       <Seo
-        title="Becas y oportunidades internacionales, cada domingo"
-        description="Becas full funded, fellowships, voluntariados y concursos internacionales, verificados y explicados en español. Cada domingo en tu correo. "
+        title="Becas, intercambios y maestrías en el extranjero, cada domingo"
+        description="Becas full funded, intercambios, fellowships y maestrías en el extranjero: verificadas y explicadas en español. Cada domingo en tu correo."
         path="/"
       />
       <Hero />

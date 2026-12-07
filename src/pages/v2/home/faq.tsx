@@ -1,8 +1,28 @@
+import { Helmet } from "react-helmet-async"
 import { preguntas } from "../data/faq"
+
+const schemaFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: preguntas.map(({ pregunta, respuesta }) => ({
+    "@type": "Question",
+    name: pregunta,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: respuesta,
+    },
+  })),
+}
 
 export function Faq() {
   return (
     <section aria-labelledby="faq-titulo" className="py-20 lg:py-28">
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(schemaFaq)}
+        </script>
+      </Helmet>
+
       <div className="contenedor grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.6fr]">
         <h2 id="faq-titulo" className="text-titulo">
           Preguntas frecuentes

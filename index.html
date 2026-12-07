@@ -1,34 +1,71 @@
 <!doctype html>
 <html lang="es">
 <head>
+  <!-- Google tag (GTM-56M8NS4R) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56M8NS4R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Fallback global (para bots que NO ejecutan JS y para el primer paint) -->
-  <title>Becas y oportunidades internacionales, cada domingo | Levely</title>
-  <meta name="description" content="Becas full funded, fellowships, voluntariados y concursos internacionales, verificados y explicados en español. Cada domingo en tu correo." />
+  <title>Becas, intercambios y maestrías en el extranjero, cada domingo | Levely</title>
+  <meta name="description" content="Becas full funded, intercambios, fellowships y maestrías en el extranjero: verificadas y explicadas en español. Cada domingo en tu correo." />
   <link rel="canonical" href="https://joinlevely.com" />
   <meta name="robots" content="index, follow" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Becas y oportunidades internacionales, cada domingo | Levely" />
-  <meta property="og:description" content="Becas full funded, fellowships, voluntariados y concursos internacionales, verificados y explicados en español. Cada domingo en tu correo." />
+  <meta property="og:title" content="Becas, intercambios y maestrías en el extranjero, cada domingo | Levely" />
+  <meta property="og:description" content="Becas full funded, intercambios, fellowships y maestrías en el extranjero: verificadas y explicadas en español. Cada domingo en tu correo." />
   <meta property="og:url" content="https://joinlevely.com" />
   <meta property="og:site_name" content="Levely" />
-  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale" content="es_PE" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://joinlevely.com/og-image.png" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Becas y oportunidades internacionales, cada domingo | Levely" />
-  <meta name="twitter:description" content="Becas full funded, fellowships, voluntariados y concursos internacionales, verificados y explicados en español. Cada domingo en tu correo." />
+  <meta name="twitter:title" content="Becas, intercambios y maestrías en el extranjero, cada domingo | Levely" />
+  <meta name="twitter:description" content="Becas full funded, intercambios, fellowships y maestrías en el extranjero: verificadas y explicadas en español. Cada domingo en tu correo." />
   <meta name="twitter:image" content="https://joinlevely.com/og-image.png" />
 
   <!-- Fuente Inter (corregido: coincide con --font-sans en tu CSS) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Datos estructurados: identidad del sitio, para el Knowledge Graph y el buscador integrado -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Levely",
+    "url": "https://joinlevely.com",
+    "logo": "https://joinlevely.com/v2/logo-levely.png",
+    "sameAs": [
+      "https://instagram.com/joinlevely",
+      "https://linkedin.com/company/joinlevely"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Levely",
+    "url": "https://joinlevely.com",
+    "inLanguage": "es",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://joinlevely.com/oportunidades?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
 </head>
 <body>
 <div id="root"></div>
